@@ -62,10 +62,11 @@ taken on the real panel; the wiring design it validates is
 - **Jogging turns motors** - the whole signal chain works: controller, ribbon, interface
   board, Cat6, RJ45 breakout, drive. Homing/limits disabled for the bench ($22/$21/$20 off,
   no switches wired yet).
-- Observed, not yet explained: **clicks from the stepper and ~1 s before the shaft turns**
-  on each jog. Working hypothesis: $1's 25 ms idle delay re-enables the drive every jog and
-  the closed-loop HBT eats steps while engaging. Test: $1=255 - if the lag vanishes, that
-  was it, and 255 is the keeper setting anyway.
+- **$1=255 cured the jog lag and the clicks** - confirmed on the bench: with 25 ms idle
+  delay, every jog re-enabled the drive and the closed-loop HBT ate steps while engaging
+  its servo loop. **255 is the keeper setting**: an enable-settle window that eats steps is
+  position error every time it happens, so the drives stay energized. Worth baking into the
+  firmware defaults so a settings reset cannot bring the hazard back.
 - **A presents as its own axis in ioSender** - the build is 4-axis instead of ganged Y.
   Queued to the RP2040 project: Y_GANGED (second Y motor = M3) per assembly.md, auto-square
   deferred until the Y switches exist.
