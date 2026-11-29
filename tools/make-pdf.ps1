@@ -49,7 +49,7 @@
 #>
 [CmdletBinding()]
 param(
-    [ValidateSet('build', 'record', 'pack', 'cutlist', 'dxf', 'paste', 'all', 'both')]
+    [ValidateSet('build', 'record', 'pack', 'cutlist', 'dxf', 'paste', 'bench', 'all', 'both')]
     [string] $Doc = 'all',
     [switch] $KeepHtml = $true
 )
@@ -71,6 +71,9 @@ $docs = @(
     # The paste/reflow bench sheet - rendered by md2html.py --doc paste.
     [pscustomobject]@{ Key = 'paste';  Html = 'docs/paste-and-reflow.html'
                                        Pdf  = 'docs/paste-and-reflow.pdf' }
+    # The drive bench session - rendered by md2html.py --doc bench.
+    [pscustomobject]@{ Key = 'bench';  Html = 'docs/bench-session.html'
+                                       Pdf  = 'docs/bench-session.pdf' }
     # The quote DXFs drawn back from their own bytes - what the shop receives.
     # TWO REQUESTS, QUOTED SEPARATELY, so two PDFs - one steel, one 6061. They
     # share the key so -Doc dxf still means both and the generator runs once.
@@ -153,6 +156,12 @@ if ($docs | Where-Object Key -eq 'paste') {
     Write-Host "Rendering the paste/reflow sheet ..." -ForegroundColor Cyan
     & python (Join-Path $PSScriptRoot 'md2html.py') --doc paste
     if ($LASTEXITCODE -ne 0) { Write-Host "ERROR: md2html.py --doc paste failed" -ForegroundColor Red; exit 1 }
+}
+
+if ($docs | Where-Object Key -eq 'bench') {
+    Write-Host "Rendering the bench session sheet ..." -ForegroundColor Cyan
+    & python (Join-Path $PSScriptRoot 'md2html.py') --doc bench
+    if ($LASTEXITCODE -ne 0) { Write-Host "ERROR: md2html.py --doc bench failed" -ForegroundColor Red; exit 1 }
 }
 
 # The pack's own two checks, so a stale tally or an untagged hole cannot reach the shop.

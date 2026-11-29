@@ -227,6 +227,21 @@ DOCS = {
         "note": None,
         "css": "@page { size:letter portrait; margin:14mm 0 14mm; }",
     },
+    # THE DRIVE BENCH SHEET - same species as "steel" and "paste": no cover, no contents,
+    # read standing at the bench with a clamp meter in one hand. Source is the commissioning
+    # procedure it prints.
+    "bench": {
+        "out": "docs/bench-session.html",
+        "dir": "commissioning",
+        "order": ["bench-session.md"],
+        "tab": "CNCBuild - bench session",
+        "h1": None,
+        "sub": None,
+        "front": False,
+        "sheets": False,
+        "note": None,
+        "css": "@page { size:letter portrait; margin:14mm 0 14mm; }",
+    },
     # THE WIRING PROSE, because a .md file is unreadable anywhere but an editor. His, 2026-11-07.
     # It reads wiring/ rather than machine/, which is what "dir" is for - this was the first
     # document from a second source directory and the reason the hardcoded machine/ came out
