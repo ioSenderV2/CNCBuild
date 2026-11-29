@@ -57,6 +57,19 @@ taken on the real panel; the wiring design it validates is
   400 steps/mm, Mega V rapids/accels as a deliberately aggressive start, **$14=6 while the
   e-stop input is unwired** - revisit when the DVRD loop lands.
 
+## 2026-11-28 - first motion
+
+- **Jogging turns motors** - the whole signal chain works: controller, ribbon, interface
+  board, Cat6, RJ45 breakout, drive. Homing/limits disabled for the bench ($22/$21/$20 off,
+  no switches wired yet).
+- Observed, not yet explained: **clicks from the stepper and ~1 s before the shaft turns**
+  on each jog. Working hypothesis: $1's 25 ms idle delay re-enables the drive every jog and
+  the closed-loop HBT eats steps while engaging. Test: $1=255 - if the lag vanishes, that
+  was it, and 255 is the keeper setting anyway.
+- **A presents as its own axis in ioSender** - the build is 4-axis instead of ganged Y.
+  Queued to the RP2040 project: Y_GANGED (second Y motor = M3) per assembly.md, auto-square
+  deferred until the Y switches exist.
+
 ## Still to run, in order
 
 1. **The drive bench session**, [`bench-session.md`](bench-session.md) - sections 1-2 are the
