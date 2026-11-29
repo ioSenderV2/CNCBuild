@@ -416,6 +416,8 @@ for those. Drawings are not here either; `docs/drawings/` is derived by its own 
 ## [commissioning/panel-power-up.md](commissioning/panel-power-up.md)
 
 - [2026-11-28 - the 110 V side and the 12 V path](commissioning/panel-power-up.md#2026-11-28---the-110-v-side-and-the-12-v-path)
+- [2026-11-28 - the 220 V side, first branches](commissioning/panel-power-up.md#2026-11-28---the-220-v-side-first-branches)
+- [2026-11-28 - the controller is flashed and on the wire](commissioning/panel-power-up.md#2026-11-28---the-controller-is-flashed-and-on-the-wire)
 - [Still to run, in order](commissioning/panel-power-up.md#still-to-run-in-order)
 
 ## [commissioning/README.md](commissioning/README.md)

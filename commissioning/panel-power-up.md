@@ -48,8 +48,20 @@ taken on the real panel; the wiring design it validates is
   held through the whole blinking delay, open only at solid red. The loop stays closed for
   the entire delay window - downstream never sees a transient.
 
+## 2026-11-28 - the controller is flashed and on the wire
+
+- All four drives on the 36 V with green status; network cables to the interface board; the
+  20-pin ribbon and the 6-pin alarm cable to the controller.
+- **Flashed from the RP2040 fork** (core srw/combined - the iMXRT local changes ported),
+  **ethernet live at 192.168.1.177**. Settings state is in the RP2040 project's notes:
+  400 steps/mm, Mega V rapids/accels as a deliberately aggressive start, **$14=6 while the
+  e-stop input is unwired** - revisit when the DVRD loop lands.
+
 ## Still to run, in order
 
-1. **Rest of the 220 branches**: the VFD powering, the pump contactor. (The paddle press
-   doubles as the DVRD's instant-drop case - the device loses its own power with the rail.)
-2. **Steppers** - the drive bench session, [`bench-session.md`](bench-session.md).
+1. **The drive bench session**, [`bench-session.md`](bench-session.md) - sections 1-2 are the
+   power readings, then jogging from section 3.
+2. **Rest of the 220 branches**: the VFD powering (controller driving FOR and the 0-10 V),
+   the pump contactor.
+3. **The e-stop loop to the controller** - J36.3 to the e-stop input, $14 revisited, paddle
+   press seen by grblHAL.
