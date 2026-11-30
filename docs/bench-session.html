@@ -240,16 +240,22 @@ actually reads.</p>
 <tbody>
 <tr>
 <td>Supply terminals, set to 36 V</td>
-<td></td>
-<td></td>
+<td><strong>36.12 V</strong></td>
+<td>2026-11-28</td>
 </tr>
 <tr>
 <td>At a drive's V+ / V- through the 18/2</td>
-<td></td>
-<td></td>
+<td><strong>36.12 V</strong> - at idle; the drop only shows under load</td>
+<td>2026-11-28</td>
 </tr>
 </tbody>
 </table>
+<p>NOTE: <strong>The clamp meter on hand is AC-only</strong>, so the DC output-leg readings below get taken as
+<strong>deltas on the 220 V input side</strong> instead - idle baseline measured 2026-11-28 at <strong>0.35 A per
+leg</strong> (~77 VA), four drives green, not enabled. Legs matched, which is its own pass: equal out
+and back means nothing leaks to ground. Peak draw during the shuttle is the one reading an AC
+clamp genuinely misses - watch the <strong>36 V rail voltage and DC-OK</strong> through the run instead;
+rail holds and the DVRD stays quiet = the supply is adequate, which is what the amps were for.</p>
 <p><strong>The second row is the one that matters</strong> - the difference is the drop in the cable, and the drives
 see the second number, not the first.</p>
 <p><strong>Mark the adjustment</strong> once set. A dab of paint or a line across the pot, so a knock shows.</p>
