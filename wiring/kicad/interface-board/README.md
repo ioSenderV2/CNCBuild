@@ -82,6 +82,14 @@ reasoning are in [`../../hbt57112c-drives.md`](../../hbt57112c-drives.md).
 
 **3P pin order**: 1 = 12 V, 2 = signal, 3 = GND - matches the SN04's brown/black/blue.
 
+**Touch probe 2P pin order**: 1 = PROBE, 2 = GND - and **pin 2 stays empty by design, his,
+2026-11-29.** Field side is a USB-C panel pigtail in the e-stop button's flange: the cable's
+red and black are tied together at the touch plate, and the pair lands together on pin 1 at
+this end. The plate's return is the machine itself - tool, spindle, frame, PE bar, and home
+through the 12 V supply's 0 V. The spindle-bearing link in that chain is proven in service:
+the same spindle conducts through its bearings on the Mega V today. Mind the 3P sockets when
+wiring: their pin 1 is 12 V, not the signal - a plate wire belongs only on a 2P's pin 1.
+
 **The two fan headers - his, 2026-11-14.** Standard 4-pin PC fan headers, keyed, taking a
 3-pin or a 4-pin plug: **pin 1 GND, pin 2 +12 V, pin 3 tach and pin 4 PWM not connected.**
 **Both are always on** - the board has no actives, so nothing here switches or reads a fan,
