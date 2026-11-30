@@ -71,7 +71,16 @@ taken on the real panel; the wiring design it validates is
 - **A presents as its own axis in ioSender** - the build was 4-axis instead of ganged Y.
   LANDED 2026-11-28 in the RP2040 project: Y_GANGED, second Y motor = M3, N_AXIS back to 3,
   auto-square still deferred until the Y switches exist.
-  [`shuttle-cycle.nc`](shuttle-cycle.nc) is rewritten to match - no A words.
+  [`shuttle-cycle.nc`](shuttle-cycle.nc) is rewritten to match - no A words. Fallout still
+  carried: the stored A rows ($103/$113/$123) are orphaned and inert, and **the toolsetter's
+  input wants checking with $pins on the live board** - motor fault owns AUXINPUT4 (pin 8)
+  in this build, so confirm where the toolsetter landed before wiring it.
+- **Homing without switches, as the ganged build behaves on a firmware settings reset**:
+  $22=43, $44-$46=0, $20=1, $21=0 - jog anywhere unconstrained, then **$H moves nothing and
+  declares the current position machine 0,0,0**, and soft limits then bound jogging to
+  $130-$132 (1000/1000/400 defaults; machine space runs negative from the declared zero).
+  The already-configured board does not pick these up on its own: set them by hand, or
+  $RST=$ and redo $100-$103 and the rest.
 
 ## 2026-11-29 - the panel goes into the machine
 
@@ -94,4 +103,14 @@ Where the install stands, his report:
 2. **Rest of the 220 branches**: the VFD powering (controller driving FOR and the 0-10 V),
    the pump contactor.
 3. **The e-stop loop to the controller** - J36.3 to the e-stop input, $14 revisited, paddle
-   press seen by grblHAL.
+   press seen by grblHAL. The firmware side is already proven by code-read (RP2040 project,
+   2026-11-28, not hardware-tested): the input is a true e-stop - step generation killed at
+   interrupt level with the position counter stopping where the steppers do, Alarm 10 latched
+   into a dedicated ESTOP state, $X refused while asserted, everything but status reports
+   blocked until the input clears AND a reset arrives. After that reset the homed flags are
+   cleared, so with homing enabled motion waits on re-homing - **but with $22 off the
+   controller unlocks onto a stale position after a mid-move e-stop. Enable homing before
+   gantry work.** The test when the loop is wired: jog, hit the paddle, expect ALARM:10 and
+   ESTOP state; clear the paddle, reset, re-home. Meter the relay contact's rest state
+   against $14 ($pins shows the input live) - expect the e-stop bit back on ($14=70) if the
+   contact makes the input rest asserted.

@@ -1421,7 +1421,13 @@ empty, which is fine: those inputs sit behind controller pull-ups and an unwired
 released. ⚠️ THAT HOLDS ONLY AT DEFAULT INPUT SENSE: invert the E-STOP BIT ALONE in grblHAL (the
 DVRD contact is closed-when-healthy, so open must read as alarm) and leave cycle start and feed
 hold uninverted, or an empty feed hold reads permanently pressed and presents as a machine that
-will not run. Commissioning checks it.
+will not run. Commissioning checks it - and the first half is MEASURED, 2026-11-28: with nothing
+wired the e-stop input rests deasserted raw, so the board manual's blanket $14=70 asserted a
+phantom e-stop and latched the critical-event block. **The controller runs $14=6 until this loop
+is wired** (feed hold and cycle start inverted, e-stop not); when the contact lands, meter its
+rest state and expect the e-stop bit back on ($14=70) if it makes the input rest asserted.
+The paddle test and the firmware's proven e-stop behaviour are in
+[`../commissioning/panel-power-up.md`](../commissioning/panel-power-up.md).
 
 SETTLED: **ONE CONDUCTOR, SWITCHING AGAINST THE 12 V SUPPLY'S 0 V - his, 2026-11-12.** The 22/2's
 second conductor is spare and unconnected at both ends; the working one goes contact to pin 3.
