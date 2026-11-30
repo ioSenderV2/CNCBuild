@@ -129,6 +129,14 @@ Queried read-only on COM3 (network not up yet; [IP:] empty, $302 still the defau
   both motors move together and the right way** (Y- to the back, Y+ to the front). **X was
   reversed and $3=1 fixed it** - confirmed at the machine, $8 untouched. **$3=1 is the
   keeper.** Z waits on its install. Directions done.
+- **The X limit sensor came good on a re-seat of its plug** - same day. It had sat stuck
+  red, blind to metal, whenever it was connected to the interface board; unplugged,
+  re-plugged, works. Cause never proven - his read is a half-seated plug. If it sticks
+  again, the meter checks stand: brown-blue for 12 V at the sensor, black-blue toggling
+  with a target, plug pinout against 1=12V / 2=signal / 3=GND.
+- **First homing run reached the back wall before the sensors**: the Y drag chain support
+  hit the back steel wall just short of full travel. **Fixed at the machine - the drag
+  chain lifted about 5 mm** and Y now runs all the way to the limit sensors.
 
 ## Still to run, in order
 
