@@ -72,9 +72,10 @@ taken on the real panel; the wiring design it validates is
   LANDED 2026-11-28 in the RP2040 project: Y_GANGED, second Y motor = M3, N_AXIS back to 3,
   auto-square still deferred until the Y switches exist.
   [`shuttle-cycle.nc`](shuttle-cycle.nc) is rewritten to match - no A words. Fallout still
-  carried: the stored A rows ($103/$113/$123) are orphaned and inert, and **the toolsetter's
-  input wants checking with $pins on the live board** - motor fault owns AUXINPUT4 (pin 8)
-  in this build, so confirm where the toolsetter landed before wiring it.
+  carried: the stored A rows ($103/$113/$123) are orphaned and inert. ~~The toolsetter's input
+  wants checking with $pins on the live board~~ - ANSWERED 2026-11-30, $pins over USB with the
+  board in the machine: **Toolsetter = pin 2, Probe = pin 7, Motor fault = pin 8**, exactly the
+  split the build intended.
 - **Homing without switches, as the ganged build behaves on a firmware settings reset**:
   $22=43, $44-$46=0, $20=1, $21=0 - jog anywhere unconstrained, then **$H moves nothing and
   declares the current position machine 0,0,0**, and soft limits then bound jogging to
@@ -95,6 +96,26 @@ Where the install stands, his report:
 - The plan from here: finish the wiring, power up, prove motion - the ganged Y pair's
   direction per [`first-power-up.md`](first-power-up.md) before the first Y jog - then the
   shuttle test.
+
+## 2026-11-30 - first look over USB, board in the machine
+
+Queried read-only on COM3 (network not up yet; [IP:] empty, $302 still the default
+192.168.5.1 against the .177 the bench had). All observations, machine live:
+
+- **Build confirms the ganged Y on the real board**: AXS:3:XYZ, Y2 step/dir pins present as
+  Y's twin, BUILD 2026-11-28 drv master@a70c4e0 grbl srw/combined@a567696, board RP23U5XBB.
+- **Pin map read live ($pins)**: Toolsetter pin 2, Probe pin 7, Motor fault pin 8, limits
+  X/Y/Z = pins 6/5/4, e-stop pin 11, feed hold 10, cycle start 9.
+- **Rapids and accels read back as recorded**: $110/$111=16510, $112=4570, $120/$121=500,
+  $122=300; $100-$102=400; $130-$132=1000/1000/400; $20=1, $21=0, $22=43.
+- **State: Alarm, Pn:EP** - both the e-stop and probe inputs read asserted. The 3D probe is
+  connected (his report, 2026-11-30), the toolsetter is not. ⚠ Check at the machine: touch
+  the 3D probe's stylus and watch Pn - if P clears on touch, the rest sense is backwards for
+  grblHAL and $6 wants flipping before any G38 move.
+- ⚠ **Two settings read against the record, unexplained yet**: **$14=262** where the record
+  says 6 (the extra bit is the e-stop input's invert in this build, which matches the E in
+  Pn), and **$1=25** where 2026-11-28 settled 255 as the keeper against step loss on enable.
+  Waiting on his word whether either changed on purpose before anything gets written back.
 
 ## Still to run, in order
 
