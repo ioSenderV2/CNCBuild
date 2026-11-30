@@ -120,6 +120,12 @@ Queried read-only on COM3 (network not up yet; [IP:] empty, $302 still the defau
   item 3 below. **$1=25 was
   drift**: set back to **255**, the step-loss keeper, written over USB and read back.
 
+- **Homing and soft limits off for the in-machine direction test** - his call, 2026-11-30:
+  $22=0, $20=0 written over USB for small Y and X jogs (Z not installed yet). Put both back
+  ($22=43, $20=1) once directions are proven and homing is in play. And one more code-read
+  claim observed live: **after booting with E asserted, $X alone is refused (error 79) -
+  a soft reset first, then $X, unlocks.** The e-stop latch is real on this board.
+
 ## Still to run, in order
 
 1. **The drive bench session**, [`bench-session.md`](bench-session.md) - sections 1-2 are the
