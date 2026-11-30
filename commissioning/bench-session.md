@@ -4,7 +4,10 @@
 bench** - three HBT57112C and the Z axis's HBT5776C, the machine's drives since 2026-11-25, see
 [`../wiring/hbt57112c-drives.md`](../wiring/hbt57112c-drives.md) - before any axis is assembled.
 Results go in the tables and then outrank anything stated in that file or on the supply's label.
-Section 5 was answered on 2026-11-25, ahead of the rest.
+Section 5 was answered on 2026-11-25, ahead of the rest. **The motors went into the machine
+2026-11-29 with sections 2-4, 6 and 7 unrun** - what still runs, runs in the machine, and the
+loose-motor rows (dimensions, mass, the limit sensor on the casting) wait on a motor coming
+back off.
 
 **What it settles:**
 
@@ -162,8 +165,9 @@ All four jogging at the rapid you intend to use. Then one axis at a time if the 
 | One axis at rapid | | | |
 | All four, shuttle cycle - peak on the meter | | | |
 
-**The shuttle cycle is [`shuttle-cycle.nc`](shuttle-cycle.nc)** - all four axes out and back 50
-times as G0 rapids, so the run is spent accelerating and decelerating, which is where the draw
+**The shuttle cycle is [`shuttle-cycle.nc`](shuttle-cycle.nc)** - all four motors out and back 50
+times as G0 rapids (Y is ganged since 2026-11-28, Y2 follows the Y word - the file carries no A
+word), so the run is spent accelerating and decelerating, which is where the draw
 peaks. It reads higher than constant-speed jogging and is the closest an unloaded bench gets to
 all four at max. Two conditions, both in the file's header: the rapids and accelerations must be
 set to the machine's intended values first, since G0 takes both from the controller settings -

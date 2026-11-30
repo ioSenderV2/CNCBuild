@@ -28,7 +28,6 @@ disagreement went unnoticed while soft-limit protection was quietly absent.
 |---|---|---|---|
 | X | | | |
 | Y | | | |
-| A | | | |
 | Z | | | |
 
 ## Tape extents, per axis
@@ -44,8 +43,8 @@ shifts the tape's *start* as well as its length.
 | Axis | Mark A | Mark B | Tape cut | Laid on |
 |---|---|---|---|---|
 | X | | | | |
-| Y | | | | |
-| A | | | | |
+| Y1 | | | | |
+| Y2 | | | | |
 | Z | | | | |
 
 Budget: 3 m in stock, three long axes plus Z. **No long run can be recut** - cut the long axes first and

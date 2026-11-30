@@ -77,7 +77,10 @@ figcaption .fn { display:block; font:8pt Consolas,"Courier New",monospace; color
 bench</strong> - three HBT57112C and the Z axis's HBT5776C, the machine's drives since 2026-11-25, see
 <a href="../wiring/hbt57112c-drives.md"><code>../wiring/hbt57112c-drives.md</code></a> - before any axis is assembled.
 Results go in the tables and then outrank anything stated in that file or on the supply's label.
-Section 5 was answered on 2026-11-25, ahead of the rest.</p>
+Section 5 was answered on 2026-11-25, ahead of the rest. <strong>The motors went into the machine
+2026-11-29 with sections 2-4, 6 and 7 unrun</strong> - what still runs, runs in the machine, and the
+loose-motor rows (dimensions, mass, the limit sensor on the casting) wait on a motor coming
+back off.</p>
 <p><strong>What it settles:</strong></p>
 <ul>
 <li>~~Whether the <strong>36 V 600 W supply covers four drives</strong>~~ - <strong>the supply changed under this
@@ -357,8 +360,9 @@ with one of them</strong> and this is the cheapest moment in the whole build to 
 </tr>
 </tbody>
 </table>
-<p><strong>The shuttle cycle is <a href="../commissioning/shuttle-cycle.nc"><code>shuttle-cycle.nc</code></a></strong> - all four axes out and back 50
-times as G0 rapids, so the run is spent accelerating and decelerating, which is where the draw
+<p><strong>The shuttle cycle is <a href="../commissioning/shuttle-cycle.nc"><code>shuttle-cycle.nc</code></a></strong> - all four motors out and back 50
+times as G0 rapids (Y is ganged since 2026-11-28, Y2 follows the Y word - the file carries no A
+word), so the run is spent accelerating and decelerating, which is where the draw
 peaks. It reads higher than constant-speed jogging and is the closest an unloaded bench gets to
 all four at max. Two conditions, both in the file's header: the rapids and accelerations must be
 set to the machine's intended values first, since G0 takes both from the controller settings -
