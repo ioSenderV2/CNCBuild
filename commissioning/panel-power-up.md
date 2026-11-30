@@ -112,10 +112,13 @@ Queried read-only on COM3 (network not up yet; [IP:] empty, $302 still the defau
   connected (his report, 2026-11-30), the toolsetter is not. ⚠ Check at the machine: touch
   the 3D probe's stylus and watch Pn - if P clears on touch, the rest sense is backwards for
   grblHAL and $6 wants flipping before any G38 move.
-- ⚠ **Two settings read against the record, unexplained yet**: **$14=262** where the record
-  says 6 (the extra bit is the e-stop input's invert in this build, which matches the E in
-  Pn), and **$1=25** where 2026-11-28 settled 255 as the keeper against step loss on enable.
-  Waiting on his word whether either changed on purpose before anything gets written back.
+- Two settings read against the record; his calls, 2026-11-30: **$14=262 is deliberate and
+  stays** - **the e-stop loop is wired now** (his report, same day), so the e-stop bit's
+  invert is on for the real DVRD contact. The E asserted in Pn while the 36 V rail is still
+  down reads as the fail-safe doing its job - a dead DVRD rests open - but that is
+  interpretation until the rail comes up: expect E to clear at NORM green, then the paddle
+  test in item 3 below. **$1=25 was
+  drift**: set back to **255**, the step-loss keeper, written over USB and read back.
 
 ## Still to run, in order
 
