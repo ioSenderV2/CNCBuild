@@ -1,6 +1,7 @@
 # Panel power-up - measured on the bench
 
-The electronics panel standing alone, off the machine. Everything here is a meter reading
+The electronics panel standing alone, off the machine, through 2026-11-28; it went into the
+machine 2026-11-29. Everything here is a meter reading
 taken on the real panel; the wiring design it validates is
 [`../wiring/cabinet-power-and-grounding.md`](../wiring/cabinet-power-and-grounding.md).
 
@@ -67,9 +68,24 @@ taken on the real panel; the wiring design it validates is
   its servo loop. **255 is the keeper setting**: an enable-settle window that eats steps is
   position error every time it happens, so the drives stay energized. Worth baking into the
   firmware defaults so a settings reset cannot bring the hazard back.
-- **A presents as its own axis in ioSender** - the build is 4-axis instead of ganged Y.
-  Queued to the RP2040 project: Y_GANGED (second Y motor = M3) per assembly.md, auto-square
-  deferred until the Y switches exist.
+- **A presents as its own axis in ioSender** - the build was 4-axis instead of ganged Y.
+  LANDED 2026-11-28 in the RP2040 project: Y_GANGED, second Y motor = M3, N_AXIS back to 3,
+  auto-square still deferred until the Y switches exist.
+  [`shuttle-cycle.nc`](shuttle-cycle.nc) is rewritten to match - no A words.
+
+## 2026-11-29 - the panel goes into the machine
+
+Where the install stands, his report:
+
+- **The board is mounted in the machine** - breakers, supplies and VFD with it. The paddle is
+  hooked up, and all the Cat5s to the four stepper drives are connected.
+- **All four steppers are mounted and connected to their cables.** The two Y steppers took a
+  coupler swap to reach the shafts - 20 mm long couplers out, 30 mm in.
+- **Not yet connected:** the drive power lines, the limit sensors, the probe, the tool
+  setter - and the incoming power, which goes last.
+- The plan from here: finish the wiring, power up, prove motion - the ganged Y pair's
+  direction per [`first-power-up.md`](first-power-up.md) before the first Y jog - then the
+  shuttle test.
 
 ## Still to run, in order
 
