@@ -136,7 +136,17 @@ Queried read-only on COM3 (network not up yet; [IP:] empty, $302 still the defau
   with a target, plug pinout against 1=12V / 2=signal / 3=GND.
 - **First homing run reached the back wall before the sensors**: the Y drag chain support
   hit the back steel wall just short of full travel. **Fixed at the machine - the drag
-  chain lifted about 5 mm** and Y now runs all the way to the limit sensors.
+  chain lifted about 5 mm** and Y now runs all the way to the limit sensors. Both Y sensors
+  then adjusted to trip about 1 mm short of the wall.
+- **Y+ is toward the BACK** - his correction after the first jogs, and it is the standard
+  right-hand convention for a gantry machine, so nothing flips. Y homes positive, to the
+  back sensors: $23=0.
+- **First Y homing cycle PASSED, 2026-11-30**: $HY with $22=43, $44=2 (Y-only cycle),
+  $20=1, $131=900. Controller side: Home state, clean ok, machine Y zeroed at the sensors,
+  homed flag set (H:1,2). At the machine: the trip and the ~1 mm back-off were heard; the
+  gantry started about 1 mm off the sensors, **so the long seek phase has not been
+  exercised yet** - a re-run from mid-travel shows it. Auto-square is not in this build
+  (one Y limit input in $pins); the pair homes as one axis.
 
 ## Still to run, in order
 
