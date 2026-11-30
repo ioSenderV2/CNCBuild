@@ -140,7 +140,17 @@ Queried read-only on COM3 (network not up yet; [IP:] empty, $302 still the defau
   then adjusted to trip about 1 mm short of the wall.
 - **Y+ is toward the BACK** - his correction after the first jogs, and it is the standard
   right-hand convention for a gantry machine, so nothing flips. Y homes positive, to the
-  back sensors: $23=0.
+  back sensors. **X homes negative, to its sensor at the left end: $23=1, $45=1 (cycle 2) -
+  X HOMING PASSED 2026-11-30**, machine X zero at the left. Homing order is Y then X ($44
+  then $45). Z carries a homed FLAG after $H without ever moving - the manual-homing bit
+  in $22 declares axes that are in no cycle - so Z's flag is bookkeeping, not a position,
+  until the axis exists.
+- **THE PADDLE TEST PASSED - by accident, mid-X-homing, 2026-11-30.** The paddle went in
+  during the X seek: step generation died, ALARM:6 then ALARM:10, "Emergency stop - clear,
+  then reset to continue", input held asserted until the green button restored the rail.
+  Recovery exactly per the firmware code-read: paddle clear, soft reset, homed flags
+  found cleared, full $H re-homed Y and X clean. The e-stop chain is proven end to end:
+  paddle -> contactor -> rail -> DVRD -> controller -> alarm -> recovery.
 - **First Y homing cycle PASSED, 2026-11-30**: $HY with $22=43, $44=2 (Y-only cycle),
   $20=1, $131=900. Controller side: Home state, clean ok, machine Y zeroed at the sensors,
   homed flag set (H:1,2). At the machine: the trip and the ~1 mm back-off were heard; the
@@ -155,8 +165,8 @@ Queried read-only on COM3 (network not up yet; [IP:] empty, $302 still the defau
    power readings, then jogging from section 3.
 2. **Rest of the 220 branches**: the VFD powering (controller driving FOR and the 0-10 V),
    the pump contactor.
-3. **The e-stop loop to the controller** - J36.3 to the e-stop input, $14 revisited, paddle
-   press seen by grblHAL. The firmware side is already proven by code-read (RP2040 project,
+3. ~~**The e-stop loop to the controller**~~ **DONE 2026-11-30** - wired, $14=262, and the
+   paddle test passed mid-motion (see above). The firmware side was proven by code-read (RP2040 project,
    2026-11-28, not hardware-tested): the input is a true e-stop - step generation killed at
    interrupt level with the position counter stopping where the steppers do, Alarm 10 latched
    into a dedicated ESTOP state, $X refused while asserted, everything but status reports
