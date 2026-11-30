@@ -41,8 +41,14 @@ the supply is fine or marginal, not enough to say what the peak is.
 ## Before the session - two prerequisites, found 2026-11-13
 
 - SETTLED: ~~**grblHAL for the RP23 is not built or flashed yet.**~~ Flashed 2026-11-28 from the
-  RP2040 fork (core srw/combined, the iMXRT local changes ported): $100-$103 at 400, rapids and
-  accels copied from the Mega V as an aggressive start, ethernet at 192.168.1.177. ⚠ **$14=6
+  RP2040 fork (core srw/combined, the iMXRT local changes ported): $100-$103 at 400, ethernet at
+  192.168.1.177. **Rapids and accels are set on the controller, read live off the Mega V the same
+  day: $110/$111 = 16510, $112 = 4570 mm/min, $120/$121 = 500, $122 = 300 mm/s2.** That satisfies
+  this file's set-the-intended-values-first condition - with a caveat: the Mega V reaches 16510
+  mm/min at roughly a quarter of the RPM these 5 mm ballscrews need (3302 RPM), so the numbers are
+  an aggressive start, not a proven set. The shuttle run is the arbiter; bring the rapids down if
+  the drives fault or lose torque. The stored A rows ($103/$113/$123) are orphaned since Y went
+  ganged - inert at N_AXIS 3. ⚠ **$14=6
   because the e-stop input is unwired** - revisit $14 when the DVRD loop lands on the controller.
 - OPEN: **Short test power cables.** One per drive, from the stepper's power terminal block to a
   2x6 terminal block carrying the 36 V. One leg per drive off the block - the no-daisy-chain rule
