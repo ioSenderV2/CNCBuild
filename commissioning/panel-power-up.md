@@ -114,10 +114,10 @@ Queried read-only on COM3 (network not up yet; [IP:] empty, $302 still the defau
   grblHAL and $6 wants flipping before any G38 move.
 - Two settings read against the record; his calls, 2026-11-30: **$14=262 is deliberate and
   stays** - **the e-stop loop is wired now** (his report, same day), so the e-stop bit's
-  invert is on for the real DVRD contact. The E asserted in Pn while the 36 V rail is still
-  down reads as the fail-safe doing its job - a dead DVRD rests open - but that is
-  interpretation until the rail comes up: expect E to clear at NORM green, then the paddle
-  test in item 3 below. **$1=25 was
+  invert is on for the real DVRD contact. **MEASURED, same day: with the rail down E read
+  asserted; the 36 V came up, DVRD NORM green, and E cleared from Pn** - the loop's healthy
+  direction is proven through the real wiring. What remains is the paddle press itself:
+  item 3 below. **$1=25 was
   drift**: set back to **255**, the step-loss keeper, written over USB and read back.
 
 ## Still to run, in order
