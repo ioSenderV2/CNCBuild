@@ -159,6 +159,21 @@ Queried read-only on COM3 (network not up yet; [IP:] empty, $302 still the defau
   back, tripped and re-zeroed clean. Auto-square is not in this build
   (one Y limit input in $pins); the pair homes as one axis.
 
+- **The steps/mm are wrong on the real drives - measured 2026-11-30**: X commanded 100.0 mm,
+  tape measured **39 mm**. With $100=400 that puts the X drive near 1000 steps/mm real -
+  5000 p/r on the 5 mm screw, not the intended 2000 - and each drive was hand-set, so each
+  axis gets its own tape test. DIP row being corrected to the manual's 2000 row
+  (SW1-4 OFF/ON/ON/OFF) on X, Y1, Y2; drives read their switches at power-up, so a paddle
+  power-cycle latches them. Scale re-test owed after the change.
+- ⚠ **DIP WORK FLIPS DIRECTIONS TOO - a near-crash, 2026-11-30, stopped by the paddle.**
+  After the switch work, a Y homing seek ran with the Y motors' physical direction
+  reversed: the gantry drove toward the FRONT while the counter climbed toward the back
+  sensors - about 1300 mm of bookkeeping before the paddle killed it short of contact.
+  SW5 on this family is the direction switch. **The standing rule from it: any change to
+  drive DIP switches voids every direction proof - re-verify every axis with small jogs
+  before any homing cycle or long move.** Both of today's paddle hits were real mid-motion
+  saves; the e-stop chain is as proven as it gets.
+
 ## Still to run, in order
 
 1. **The drive bench session**, [`bench-session.md`](bench-session.md) - sections 1-2 are the
