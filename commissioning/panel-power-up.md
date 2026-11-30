@@ -125,6 +125,10 @@ Queried read-only on COM3 (network not up yet; [IP:] empty, $302 still the defau
   ($22=43, $20=1) once directions are proven and homing is in play. And one more code-read
   claim observed live: **after booting with E asserted, $X alone is refused (error 79) -
   a soft reset first, then $X, unlocks.** The e-stop latch is real on this board.
+- **First in-machine jogs, directions - 2026-11-30, his readings at the machine. Y PASSES:
+  both motors move together and the right way** (Y- to the back, Y+ to the front). **X is
+  reversed** - X+ moved left. Fix: the X bit in $3 (0 -> 1), $8 untouched; entered at the
+  sender since it held the port. Confirm X+ moves right after the flip.
 
 ## Still to run, in order
 
