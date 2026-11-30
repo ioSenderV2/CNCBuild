@@ -144,8 +144,9 @@ Queried read-only on COM3 (network not up yet; [IP:] empty, $302 still the defau
 - **First Y homing cycle PASSED, 2026-11-30**: $HY with $22=43, $44=2 (Y-only cycle),
   $20=1, $131=900. Controller side: Home state, clean ok, machine Y zeroed at the sensors,
   homed flag set (H:1,2). At the machine: the trip and the ~1 mm back-off were heard; the
-  gantry started about 1 mm off the sensors, **so the long seek phase has not been
-  exercised yet** - a re-run from mid-travel shows it. Auto-square is not in this build
+  gantry started about 1 mm off the sensors, so the first pass never showed the seek.
+  **The seek phase ran on the second cycle**: jogged to Y-500, $HY drove the full 500 mm
+  back, tripped and re-zeroed clean. Auto-square is not in this build
   (one Y limit input in $pins); the pair homes as one axis.
 
 ## Still to run, in order
