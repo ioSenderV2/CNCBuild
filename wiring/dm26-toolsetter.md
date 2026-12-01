@@ -44,13 +44,16 @@ sheet's NO build. The sheet's DC24V label on the powered diagram was the worry (
 12 V, and there is no 24 V in the cabinet); the output rating line's DC5-24V turned out to
 be the truth.
 
-OWED - before the plug meets the board:
+MEASURED, his bench, 2026-12-01: **brown carries no voltage against gray, pressed or not,
+with red/gray powered** - the output pair is a volt-free contact, as the sheet's "Type:
+AC/DC" wording said, so leg order is free. And the stakes were lower than this file first
+claimed anyway: per the committed RP23 manual extraction
+([`../manufacturer-assets/`](../manufacturer-assets/index.html), RP23U5XBB V2.02 row), the
+board's **limit, control and probe inputs are opto-isolated and 12/24 V powered** - not bare
+3.3 V pins - so even a leg carrying 12 V could not have hurt the input this signal lands on.
 
-1. **One meter touch: brown and orange each against gray, powered.** "Type: AC/DC" reads as
-   an isolated contact, in which case leg order is free - the touch confirms neither leg
-   carries 12 V before it lands on the controller's 3.3 V input.
-2. **Trigger direction on the live board**: press the plunger and watch the status report's
-   toolsetter bit, same drill as the probe's owed $6 check.
+OWED - **trigger direction on the live board**: press the plunger and watch the status
+report's toolsetter bit, same drill as the probe's owed $6 check.
 
 ## Over-travel into the e-stop loop
 
