@@ -84,10 +84,11 @@ chain is meant to arrive on the Door net - a solder-jumper choice on the RP23**
 Door). Check which jumper is actually closed on this board then, or the drive alarms will
 assert e-stop instead of motor fault.
 
-OWED - **trigger direction on the live board, after the wire move**: expect the toolsetter
-bit still asserted at rest (open = asserted at default sense, as measured all along), then
-set the invert - the probe's $6 may be a mask here, bit 0 probe / bit 1 toolsetter, so
-**$6=3** is the first thing to try - and prove it: rest clear, press asserted.
+MEASURED, at the machine, 2026-12-01 - **the move works.** With DR on the B limit terminal:
+press the puck and the toolsetter input indicates pressed; select the probe input and press,
+nothing - the toolsetter and the probe are cleanly separate inputs, which was the whole
+point of the split. OWED for the settings record only: the $6 value the machine ended up
+running (whether the toolsetter needed its invert bit or the stock sense read right).
 
 ## Over-travel into the e-stop loop
 
