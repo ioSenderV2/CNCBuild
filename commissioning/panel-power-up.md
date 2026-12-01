@@ -257,6 +257,13 @@ Queried read-only on COM3 (network not up yet; [IP:] empty, $302 still the defau
   **Rapids capped: $110/$111 = 7600** (the file's working figure; Z's 4570 = 914 rpm was
   never near the ceiling). Headroom toward 11.8 m/min exists only if the BK12 proves to
   be a true fixed end - by ear, in steps, later.
+- **The 7600 run recorded and analyzed** - [`../machine/audio/Ball Screw Noise.m4a`](../machine/audio/Ball%20Screw%20Noise.m4a),
+  2026-11-30, spectrogram over the corner-to-corner moves. Measured: energy spread
+  150-1000 Hz, loudest tone (342 Hz) only 6-10 dB over the field, peaks NOT on the
+  25.3 Hz screw-rotation ladder, character steady through the long diagonal. Read as the
+  ball trains circulating (~340 Hz at 1520 rpm) plus the frame ringing - no whip or
+  resonance tower at 7600. Watch for: noise growing run over run, or one tone jumping
+  with a small speed increase - that is the whip fingerprint, absent here.
 
 ## Still to run, in order
 
