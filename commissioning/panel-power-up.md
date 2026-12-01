@@ -211,8 +211,8 @@ Queried read-only on COM3 (network not up yet; [IP:] empty, $302 still the defau
   **$27=2.5 is the keeper.**
 
 - **Y TRAVEL MEASURED, 2026-11-30 - $131=814 is the keeper.** The creep hunt from Y-400:
-  tape said 280 to go at -550, first contact (the ball-nut grease nipples, not the fin
-  face) sits near -825 to -830 by his eye from the counter's -820. His call: 814 for
+  tape said 280 to go at -550, first contact (the rail bearing blocks' grease nipples,
+  not the fin face) sits near -825 to -830 by his eye from the counter's -820. His call: 814 for
   even, 11-16 mm of margin. Proven live: with $40=1 a jog past the limit clamps at
   exactly -814, and a G53 G1 past it raises ALARM:2 before moving.
 - 🔴 **MACHINE SPACE LATCHES AT HOMING - a $130-$132 change protects NOTHING until the

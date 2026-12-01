@@ -27,7 +27,7 @@ disagreement went unnoticed while soft-limit protection was quietly absent.
 | Axis | Travel | Measured on | Notes |
 |---|---|---|---|
 | X | **~833 to the right stop by tape; $130=820 in use** | 2026-11-30 | Zero at the left sensor, space runs positive to the right. Tape from home read 832-833 twice; 820 is his call, ~13 mm margin. Jog past it clamps at 820.000, proven after re-homing |
-| Y | **~825-830 to first contact; $131=814 in use** | 2026-11-30 | Zero at the back sensors, space runs negative to the front. First contact is the ball-nut grease nipples. Counter + tape + eye at the stop; 814 is his round-down with 11-16 mm margin |
+| Y | **~825-830 to first contact; $131=814 in use** | 2026-11-30 | Zero at the back sensors, space runs negative to the front. First contact is the rail bearing blocks' grease nipples. Counter + tape + eye at the stop; 814 is his round-down with 11-16 mm margin |
 | Z | | | |
 
 ## Tape extents, per axis
