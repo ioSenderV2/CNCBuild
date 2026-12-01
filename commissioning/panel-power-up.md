@@ -244,6 +244,20 @@ Queried read-only on COM3 (network not up yet; [IP:] empty, $302 still the defau
   coupler at full force - they want a small-head or needle adapter; do not force.** The
   blocks are still owed their grease once the adapter exists.
 
+- **Both touch-plate USB-C jacks VERIFIED with plates plugged in, 2026-11-30** - the
+  trigger direction works through the machine ground, completing on the gantry and the
+  front fin. **Finding: the T-slot bed does NOT participate in the ground** - a plate
+  laid on the bed completes nothing; his read is the anodized coating insulating the
+  extrusion. Normal probing is unaffected (the circuit closes through the tool touching
+  the plate), but nothing may ever assume the bed is bonded.
+- 🔴 **THE SCREAM AT FULL RAPID IS THE WHIP TABLE COMING TRUE.** A full-travel rapid to
+  the back-left corner screamed; [`../machine/stepper-sizing.md`](../machine/stepper-sizing.md)
+  put the screws' derated first mode at **1510 rpm = 7.6 m/min** and the Mega-V-copied
+  16510 mm/min spins them at 3302 rpm - the audible-whip prediction in that file, heard.
+  **Rapids capped: $110/$111 = 7600** (the file's working figure; Z's 4570 = 914 rpm was
+  never near the ceiling). Headroom toward 11.8 m/min exists only if the BK12 proves to
+  be a true fixed end - by ear, in steps, later.
+
 ## Still to run, in order
 
 1. **The drive bench session**, [`bench-session.md`](bench-session.md) - sections 1-2 are the
