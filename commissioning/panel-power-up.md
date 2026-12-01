@@ -232,6 +232,12 @@ Queried read-only on COM3 (network not up yet; [IP:] empty, $302 still the defau
   The drives sustained the aggressive Mega-V-copied rapids at bench stroke lengths; the
   loaded-gantry long-stroke verdict still waits on real cutting travel.
 
+- **First lubrication, 2026-11-30**: ball screws greased by rag (lithium NLGI 2), worked
+  in by a six-round-trip full-travel pass at F4000 inside the soft limits - ran clean,
+  grease distributed. **The rail blocks' zerk fittings rejected the grease gun's standard
+  coupler at full force - they want a small-head or needle adapter; do not force.** The
+  blocks are still owed their grease once the adapter exists.
+
 ## Still to run, in order
 
 1. **The drive bench session**, [`bench-session.md`](bench-session.md) - sections 1-2 are the
