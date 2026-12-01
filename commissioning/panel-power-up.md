@@ -185,6 +185,23 @@ Queried read-only on COM3 (network not up yet; [IP:] empty, $302 still the defau
   zero set, soft limits back on ($20=1, Y bound 900). **Homing seek raised to $25=2000**
   mm/min - his call; the fine locate pass stays $24=25.
 
+- **The Y travel hunt found the front stop early - a thunk, no damage, 2026-11-30**: Y
+  commanded to the 900 soft-limit edge hit the front fin short of it, so **real Y travel
+  is under 900** - every pre-DIP-fix travel impression (the "900 plus maybe 30") was
+  eyeballed in 39%-scale units and is void. Drives cleared by power cycle. The hunt
+  restarts as a creep from proven-clear space; $131 comes DOWN to the measured stop.
+- **The ALARM:8 homing failures traced to a crossed limit column - found and fixed
+  2026-11-30**: the interface board's limit terminal blocks run **X Y A Z** while the
+  RP23's limit inputs run **X Y Z A**, so Y2's sensor landed on the controller's Z input -
+  "Z limit" asserted whenever the gantry neared the back corner, and homing died on it.
+  Proven both ways by wrench-against-live-status: before the fix Y2 lit Z; after
+  re-landing the wires, **Y1 lights Y, X lights X, Z lights Z, and Y2 lights nothing** -
+  it sits on the A/M3 limit input, invisible to the 3-axis build, waiting for the
+  auto-square firmware. Polarity right on all visible inputs: wrench on = asserted.
+- The racked-gantry suspicion is **retracted**: Y1-cleared-while-Y2-lit at the corner is
+  explained by the 1 mm pull-off landing between the two sensors' individually adjusted
+  trip points. Every jogged move tracked clean.
+
 ## Still to run, in order
 
 1. **The drive bench session**, [`bench-session.md`](bench-session.md) - sections 1-2 are the

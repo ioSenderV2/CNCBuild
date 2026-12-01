@@ -82,6 +82,13 @@ reasoning are in [`../../hbt57112c-drives.md`](../../hbt57112c-drives.md).
 
 **3P pin order**: 1 = 12 V, 2 = signal, 3 = GND - matches the SN04's brown/black/blue.
 
+⚠ **The limits TB and the RP23 disagree on column order - proven the hard way, 2026-11-30.**
+The interface board's limit terminal blocks run **X Y A Z** (the board's column order), the
+RP23's limit inputs run **X Y Z A** - land the wires position-for-position and the A and Z
+columns cross: Y2's sensor reads as the controller's Z limit, and homing fails whenever the
+gantry nears the back corner. Wire by NAME at the controller end, never by position, and
+prove the landing with a wrench on each sensor against the live status report's Pn field.
+
 **Touch probe 2P pin order**: 1 = PROBE, 2 = GND - and **pin 2 stays empty by design, his,
 2026-11-29.** Field side is a USB-C panel pigtail in the e-stop button's flange: the cable's
 red and black are tied together at the touch plate, and the pair lands together on pin 1 at
