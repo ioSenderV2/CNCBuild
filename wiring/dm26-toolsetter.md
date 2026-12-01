@@ -38,22 +38,18 @@ is the 3P 5557, 39-01-4031, with the stocked 5556 terminals.
 | Green | over-travel pair, NC | **in series with the DVRD-36 contact** - next section |
 | Blue | over-travel pair, NC | **CONTROL J32 pin 3** |
 
-FLAG: **THE RAIL IS 12 V AND THE SHEET'S POWERED DIAGRAM SAYS DC24V.** The output rating line
-reads DC5-24V, which says the electronics likely run down here, but nothing proves it yet -
-the first OWED check below settles it before anything else is trusted. Applying 12 V to a
-24 V-rated device risks nothing; trusting an untested one does.
+MEASURED, his bench, 2026-12-01: **it runs at 12 V.** Red/gray on 12 V, the LED is off at
+rest and comes on when the puck is pressed - normally open, closed on press, exactly the
+sheet's NO build. The sheet's DC24V label on the powered diagram was the worry (the rail is
+12 V, and there is no 24 V in the cabinet); the output rating line's DC5-24V turned out to
+be the truth.
 
-OWED - bench, before the plug meets the board:
+OWED - before the plug meets the board:
 
-1. **Power red/gray at 12 V** (bench supply or the board's own socket with the output legs
-   unconnected) and watch the LED and the output with a meter. No life at 12 V is a decision
-   point - there is no 24 V rail in the cabinet.
-2. **Meter the brown/orange pair's actual behaviour.** "Type: AC/DC" reads as an isolated
-   solid-state contact, in which case leg order is free - but confirm neither leg carries
-   supply volts against gray, and which way it switches on a press: "inverse output" could
-   mean closed at rest, open on touch. The firmware sense setting follows what the meter
-   says, not what this file guesses.
-3. **Trigger direction on the live board**: press the plunger and watch the status report's
+1. **One meter touch: brown and orange each against gray, powered.** "Type: AC/DC" reads as
+   an isolated contact, in which case leg order is free - the touch confirms neither leg
+   carries 12 V before it lands on the controller's 3.3 V input.
+2. **Trigger direction on the live board**: press the plunger and watch the status report's
    toolsetter bit, same drill as the probe's owed $6 check.
 
 ## Over-travel into the e-stop loop
