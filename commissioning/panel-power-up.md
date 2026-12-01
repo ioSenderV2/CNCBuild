@@ -108,10 +108,16 @@ Queried read-only on COM3 (network not up yet; [IP:] empty, $302 still the defau
   X/Y/Z = pins 6/5/4, e-stop pin 11, feed hold 10, cycle start 9.
 - **Rapids and accels read back as recorded**: $110/$111=16510, $112=4570, $120/$121=500,
   $122=300; $100-$102=400; $130-$132=1000/1000/400; $20=1, $21=0, $22=43.
-- **State: Alarm, Pn:EP** - both the e-stop and probe inputs read asserted. The 3D probe is
-  connected (his report, 2026-11-30), the toolsetter is not. ⚠ Check at the machine: touch
-  the 3D probe's stylus and watch Pn - if P clears on touch, the rest sense is backwards for
-  grblHAL and $6 wants flipping before any G38 move.
+- **State: Alarm, Pn:EP** - both the e-stop and probe inputs read asserted. ~~The 3D probe
+  is connected~~ - corrected later the same day: **nothing is plugged into any probe jack.**
+  The probe line runs from the interface board to a USB-C panel connector with an open end;
+  the toolsetter is not connected either. The P that stood in Pn all day was **an open
+  probe line reading asserted at default sense**. **$6=1 is the keeper**: set and proven at
+  rest - P cleared from the status report with the line open, which is the right rest
+  state for the touch-plate scheme (plate shorts the line to the frame on touch). Still
+  owed: the trigger direction - short a plate to the frame and watch P appear - and a
+  re-check of $6 against the 3D probe's idle output polarity when one actually lands on
+  the shared PROBE net.
 - Two settings read against the record; his calls, 2026-11-30: **$14=262 is deliberate and
   stays** - **the e-stop loop is wired now** (his report, same day), so the e-stop bit's
   invert is on for the real DVRD contact. **MEASURED, same day: with the rail down E read
