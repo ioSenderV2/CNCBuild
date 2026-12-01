@@ -198,9 +198,17 @@ Queried read-only on COM3 (network not up yet; [IP:] empty, $302 still the defau
   re-landing the wires, **Y1 lights Y, X lights X, Z lights Z, and Y2 lights nothing** -
   it sits on the A/M3 limit input, invisible to the 3-axis build, waiting for the
   auto-square firmware. Polarity right on all visible inputs: wrench on = asserted.
-- The racked-gantry suspicion is **retracted**: Y1-cleared-while-Y2-lit at the corner is
-  explained by the 1 mm pull-off landing between the two sensors' individually adjusted
-  trip points. Every jogged move tracked clean.
+- The racked-gantry suspicion was retracted and then **confirmed the right way - measured,
+  2026-11-30**: with the gantry at the back, the end gaps to the back wall read **Y1 11 mm,
+  Y2 10 mm** - 1 mm of rack, Y2 leading, which is why Y2's end thunked the wall while Y1's
+  sensor (the only one homing can see) had not tripped. **Squared by hand**: drives off at
+  the paddle, Y2's coupler turned until its gap read 11 mm. The next Y homing cycle ran
+  clean, no contact.
+- **$27 pull-off raised 1.0 -> 2.5 - the X sensor's release hysteresis is wider than
+  1 mm.** X homing found the sensor, pulled off 1 mm and ALARM:8'd on a switch that
+  released only after the check; inductive sensors release at a bigger gap than they trip.
+  At 2.5 the **full homing cycle passes end to end** - Y then X, machine zeroed, flags up.
+  **$27=2.5 is the keeper.**
 
 ## Still to run, in order
 
