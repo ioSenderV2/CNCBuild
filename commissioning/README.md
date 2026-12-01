@@ -27,7 +27,7 @@ disagreement went unnoticed while soft-limit protection was quietly absent.
 | Axis | Travel | Measured on | Notes |
 |---|---|---|---|
 | X | | | |
-| Y | | | |
+| Y | **~825-830 to first contact; $131=814 in use** | 2026-11-30 | Zero at the back sensors, space runs negative to the front. First contact is the ball-nut grease nipples. Counter + tape + eye at the stop; 814 is his round-down with 11-16 mm margin |
 | Z | | | |
 
 ## Tape extents, per axis

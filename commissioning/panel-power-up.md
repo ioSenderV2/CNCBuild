@@ -210,6 +210,19 @@ Queried read-only on COM3 (network not up yet; [IP:] empty, $302 still the defau
   At 2.5 the **full homing cycle passes end to end** - Y then X, machine zeroed, flags up.
   **$27=2.5 is the keeper.**
 
+- **Y TRAVEL MEASURED, 2026-11-30 - $131=814 is the keeper.** The creep hunt from Y-400:
+  tape said 280 to go at -550, first contact (the ball-nut grease nipples, not the fin
+  face) sits near -825 to -830 by his eye from the counter's -820. His call: 814 for
+  even, 11-16 mm of margin. Proven live: with $40=1 a jog past the limit clamps at
+  exactly -814, and a G53 G1 past it raises ALARM:2 before moving.
+- 🔴 **MACHINE SPACE LATCHES AT HOMING - a $130-$132 change protects NOTHING until the
+  next $H.** Found live: with $131 freshly set to 814 but the last homing run at 900, a
+  jog to -820 was accepted and executed; after re-homing the same jog clamped at -814.
+  Cousin of the $130=889-vs-860 story in the root README. **Rule: change a travel
+  setting, re-home before trusting it.** Also: **$40=1 is the keeper** (jogs clamped to
+  machine space) - it read 0 mid-day, possibly written by the sender; without it jogs
+  ignore machine space entirely.
+
 ## Still to run, in order
 
 1. **The drive bench session**, [`bench-session.md`](bench-session.md) - sections 1-2 are the
