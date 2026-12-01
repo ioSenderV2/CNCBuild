@@ -75,7 +75,11 @@ taken on the real panel; the wiring design it validates is
   carried: the stored A rows ($103/$113/$123) are orphaned and inert. ~~The toolsetter's input
   wants checking with $pins on the live board~~ - ANSWERED 2026-11-30, $pins over USB with the
   board in the machine: **Toolsetter = pin 2, Probe = pin 7, Motor fault = pin 8**, exactly the
-  split the build intended.
+  split the build intended. CORRECTED 2026-12-01: the split was right but the terminals were
+  not read - those are GPIO numbers, and per the committed RP23 schematic **pin 2 is the B
+  LIMIT terminal and pin 8 is the Door terminal**. The toolsetter therefore lands on B limit,
+  not Door - proven when the first plug-in on Door threw Motor fault; see
+  [`../wiring/dm26-toolsetter.md`](../wiring/dm26-toolsetter.md).
 - **Homing without switches, as the ganged build behaves on a firmware settings reset**:
   $22=43, $44-$46=0, $20=1, $21=0 - jog anywhere unconstrained, then **$H moves nothing and
   declares the current position machine 0,0,0**, and soft limits then bound jogging to

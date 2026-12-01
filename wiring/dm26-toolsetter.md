@@ -24,10 +24,10 @@ because datasheets are committed, not linked.
 ## The six wires and where they land
 
 The sheet's "normally open type 6 lines" diagram. Board side is the interface board's
-toolsetter 3P **J12** (1 = 12 V, 2 = signal, 3 = GND); the signal rides the DOOR net, and the
-firmware reads it as **Toolsetter - proven by $pins on the live board, 2026-11-30, pin 2**
-([`../commissioning/panel-power-up.md`](../commissioning/panel-power-up.md)). Cable-end housing
-is the 3P 5557, 39-01-4031, with the stocked 5556 terminals.
+toolsetter 3P **J12** (1 = 12 V, 2 = signal, 3 = GND); the signal rides the board's DOOR net
+to the DR output terminal. ⚠ **At the RP23 the DR run lands on the B LIMIT input, not the
+Door terminal - see "Where DR lands at the RP23" below.** Cable-end housing is the 3P 5557,
+39-01-4031, with the stocked 5556 terminals.
 
 | Wire | The sheet says | Lands on |
 |---|---|---|
@@ -52,8 +52,42 @@ claimed anyway: per the committed RP23 manual extraction
 board's **limit, control and probe inputs are opto-isolated and 12/24 V powered** - not bare
 3.3 V pins - so even a leg carrying 12 V could not have hurt the input this signal lands on.
 
-OWED - **trigger direction on the live board**: press the plunger and watch the status
-report's toolsetter bit, same drill as the probe's owed $6 check.
+## Where DR lands at the RP23 - the Door terminal is motor fault in this build
+
+Found the hard way, 2026-12-01. First plug-in went DR -> RP23 Door terminal, as the
+interface board's design always said - and a puck press threw **Motor fault**, while the
+toolsetter indicator sat asserted no matter what. Both symptoms have one cause, read
+straight off the committed schematic
+(`RP23U5XBB-V2.02-Schematic.pdf`, MCU sheet's pin-assignment table):
+
+| Terminal | GPIO | What this firmware build calls it ($pins, 2026-11-30) |
+|---|---|---|
+| Door | GPIO8 | **Motor fault** |
+| B limit (LIMB) | GPIO2 | **Toolsetter** |
+
+Every other $pins number cross-checks against the same table (limits X/Y/Z = 6/5/4 =
+LIMX/LIMY/LIMZ, probe 7 = PRB, cycle start 9, feed hold 10, e-stop 11), so the pin numbers
+are GPIOs and the mapping is airtight. The build freed LIMB when it went 3-axis and
+reassigned it as the toolsetter input; the Door pin is its motor-fault input. So: the puck
+on the Door terminal reported Motor fault, and the toolsetter function was reading the
+open LIMB terminal - which reads asserted at default sense, like every open input on this
+chain.
+
+SETTLED: **the DR run's RP23 end moves to the B limit input terminal, by silk name.**
+Nothing changes at the interface board, in J12, or in the firmware. Same lesson as the
+limits columns: wire by NAME at the controller end - and now also by the BUILD's name for
+the pin, which $pins gives and the terminal silk does not.
+
+FLAG, for when the drive-alarm ribbon lands: **motor fault = GPIO8 means the J24 alarm
+chain is meant to arrive on the Door net - a solder-jumper choice on the RP23**
+(servo_error sheet: JP4 ties the chain to e-stop, the factory default; JP6 ties it to
+Door). Check which jumper is actually closed on this board then, or the drive alarms will
+assert e-stop instead of motor fault.
+
+OWED - **trigger direction on the live board, after the wire move**: expect the toolsetter
+bit still asserted at rest (open = asserted at default sense, as measured all along), then
+set the invert - the probe's $6 may be a mask here, bit 0 probe / bit 1 toolsetter, so
+**$6=3** is the first thing to try - and prove it: rest clear, press asserted.
 
 ## Over-travel into the e-stop loop
 

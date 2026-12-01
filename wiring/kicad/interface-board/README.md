@@ -63,7 +63,11 @@ the E-stop contactor's block. See
 | **4-pin fan header - RAD FAN (J60)**, always-on 12 V: the external fan on the coolant radiator. In the top half, under the Z column, because its lead comes in through the lid like a machine cable | **4-pin fan header - CASE FAN (J61)**, always-on 12 V: the 40 mm Noctua inside the case. East end of row A, beside the 12 V pair - its lead never leaves the enclosure |
 
 **Y1 drives the controller's Y, Y2 drives A.** The three touch/3D probe signals are
-wired-OR onto one PROBE net; the toolsetter goes to DOOR. Mist, flood, control and
+wired-OR onto one PROBE net; the toolsetter goes to DOOR **on this board** - ⚠ but at the
+RP23 the DR output's run lands on the **B LIMIT input, not the Door terminal**: in the
+ganged-Y build Door's GPIO8 is the motor-fault input and the toolsetter is GPIO2, the freed
+LIMB pin - proven 2026-12-01 when a puck press on Door threw Motor fault, see
+[`../../dm26-toolsetter.md`](../../dm26-toolsetter.md). Mist, flood, control and
 UART1 pass straight through, connector to output terminal, position for position -
 UART1's output being the 1x4 header rather than a screw block.
 
