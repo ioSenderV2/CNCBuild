@@ -87,8 +87,8 @@ assert e-stop instead of motor fault.
 MEASURED, at the machine, 2026-12-01 - **the move works.** With DR on the B limit terminal:
 press the puck and the toolsetter input indicates pressed; select the probe input and press,
 nothing - the toolsetter and the probe are cleanly separate inputs, which was the whole
-point of the split. OWED for the settings record only: the $6 value the machine ended up
-running (whether the toolsetter needed its invert bit or the stock sense read right).
+point of the split. **$6=3 is the keeper** - his, same day: the invert setting is a mask in
+this build, bit 0 the probe (the touch-plate keeper from 2026-11-30), bit 1 the toolsetter.
 
 ## Over-travel into the e-stop loop
 

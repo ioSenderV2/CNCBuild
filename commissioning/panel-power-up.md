@@ -116,9 +116,11 @@ Queried read-only on COM3 (network not up yet; [IP:] empty, $302 still the defau
   is connected~~ - corrected later the same day: **nothing is plugged into any probe jack.**
   The probe line runs from the interface board to a USB-C panel connector with an open end;
   the toolsetter is not connected either. The P that stood in Pn all day was **an open
-  probe line reading asserted at default sense**. **$6=1 is the keeper**: set and proven at
-  rest - P cleared from the status report with the line open, which is the right rest
-  state for the touch-plate scheme (plate shorts the line to the frame on touch). Still
+  probe line reading asserted at default sense**. ~~**$6=1 is the keeper**~~ - SUPERSEDED
+  2026-12-01: **$6=3 is the keeper** - $6 is a mask in this build, bit 0 the probe (the
+  2026-11-30 proof stands: set and proven at rest, P cleared with the line open, the right
+  rest state for the touch-plate scheme), bit 1 the toolsetter, set and proven when the
+  DM26 landed ([`../wiring/dm26-toolsetter.md`](../wiring/dm26-toolsetter.md)). Still
   owed: the trigger direction - short a plate to the frame and watch P appear - and a
   re-check of $6 against the 3D probe's idle output polarity when one actually lands on
   the shared PROBE net.
