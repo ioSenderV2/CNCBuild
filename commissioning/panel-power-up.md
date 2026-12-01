@@ -223,6 +223,15 @@ Queried read-only on COM3 (network not up yet; [IP:] empty, $302 still the defau
   machine space) - it read 0 mid-day, possibly written by the sender; without it jogs
   ignore machine space entirely.
 
+- **THE SHUTTLE RUN PASSED - 2026-11-30, in the machine, X and the ganged Y, Z not
+  installed.** 50 cycles of 20 mm G0 out-and-back from mid-table (410, -407), full rapids
+  config ($110/$111=16510, $120/$121=500), 42 seconds. Peak commanded speed ~8500 mm/min -
+  the strokes are accel-limited, as intended. No alarm, no motor fault from the
+  closed-loop drives, and the counter closed back on exactly 410.000 / -407.000. His
+  verdict at the machine: ran fine; plenty of mechanical noise - lubrication is next.
+  The drives sustained the aggressive Mega-V-copied rapids at bench stroke lengths; the
+  loaded-gantry long-stroke verdict still waits on real cutting travel.
+
 ## Still to run, in order
 
 1. **The drive bench session**, [`bench-session.md`](bench-session.md) - sections 1-2 are the
