@@ -2441,16 +2441,6 @@
 	)
 	(wire
 		(pts
-			(xy 118.11 269.24) (xy 114.3 269.24)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "af8638ae-f809-4de8-abe7-6df4a589696d")
-	)
-	(wire
-		(pts
 			(xy 52.07 220.98) (xy 48.26 220.98)
 		)
 		(stroke
@@ -2508,16 +2498,6 @@
 			(type default)
 		)
 		(uuid "bef88b3d-8341-467f-a2da-12fa0a0e41d1")
-	)
-	(wire
-		(pts
-			(xy 118.11 274.32) (xy 114.3 274.32)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c0b80d2e-bf37-4648-8a0e-bbc70115a0a3")
 	)
 	(wire
 		(pts
@@ -2798,16 +2778,6 @@
 			(type default)
 		)
 		(uuid "fdc1ccb8-0c05-4954-a01a-42368b2010c2")
-	)
-	(wire
-		(pts
-			(xy 118.11 271.78) (xy 114.3 271.78)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fe9ff458-72be-47ae-b38d-6af3203129a0")
 	)
 	(global_label "GND"
 		(shape passive)
@@ -3337,7 +3307,7 @@
 		)
 		(uuid "4f76cffc-1035-47e1-a5c4-cea685ffe216")
 	)
-	(global_label "ESTOP"
+	(global_label "ESTOP_OUT"
 		(shape passive)
 		(at 175.26 341.63 180)
 		(effects
@@ -4129,28 +4099,6 @@
 		)
 		(uuid "c9e2e8fb-1c38-4baf-bbf9-29780fedf96b")
 	)
-	(global_label "GND"
-		(shape passive)
-		(at 114.3 274.32 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "c9f224f6-e7e8-47ea-8127-3e744cb6b5fd")
-	)
-	(global_label "DOOR"
-		(shape passive)
-		(at 114.3 271.78 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "cb0f6730-c1cb-4d0e-b179-ca89e1e10d92")
-	)
 	(global_label "FLOOD_A"
 		(shape passive)
 		(at 114.3 339.09 180)
@@ -4271,17 +4219,6 @@
 			(justify right bottom)
 		)
 		(uuid "d9d82888-84f1-4e92-8b88-fc61b8a732f1")
-	)
-	(global_label "+12V"
-		(shape passive)
-		(at 114.3 269.24 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "db545600-4cd2-485c-ba58-403cde3d3363")
 	)
 	(global_label "CYCLE_START"
 		(shape passive)
@@ -4492,7 +4429,7 @@
 		)
 		(uuid "fb6d162c-25a1-4eb4-b000-12fe3f8567d8")
 	)
-	(global_label "DOOR"
+	(global_label "TS"
 		(shape passive)
 		(at 229.87 205.74 180)
 		(effects
@@ -5108,88 +5045,6 @@
 			(project "interface-board"
 				(path "/0904370f-0d99-4a17-8b43-75be33a1bcf7"
 					(reference "J22")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "cnc:CONN_1x03")
-		(at 124.46 271.78 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "4181dd56-af60-4fce-9af8-7d7e93ce1fc9")
-		(property "Reference" "J12"
-			(at 120.65 255.28 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "Mini-Fit 3P - toolsetter"
-			(at 120.65 257.78 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "interface-board:Molex_Mini-Fit_Jr_5566-03A3_1x03_P4.20mm_Vertical"
-			(at 124.46 271.78 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 124.46 271.78 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 124.46 271.78 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "f663cb96-85f1-4805-8655-eecb5eaf7dcb")
-		)
-		(pin "2"
-			(uuid "53fb3bcb-2da3-43b5-9a12-d04f2736d5da")
-		)
-		(pin "3"
-			(uuid "e11064f6-6774-4584-b4c6-8a4e4decbe9b")
-		)
-		(instances
-			(project "interface-board"
-				(path "/0904370f-0d99-4a17-8b43-75be33a1bcf7"
-					(reference "J12")
 					(unit 1)
 				)
 			)
@@ -5814,7 +5669,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_Molex:Molex_Mini-Fit_Jr_5566-02A2_2x01_P4.20mm_Vertical"
+		(property "Footprint" "Connector_Molex:Molex_Mini-Fit_Jr_5566-02A_2x01_P4.20mm_Vertical"
 			(at 240.03 271.78 0)
 			(hide yes)
 			(show_name no)
@@ -8254,6 +8109,264 @@
 			(justify right bottom)
 		)
 		(uuid "cfdd74dc-b296-4308-ac16-b231b0ea3dea")
+	)
+	(symbol
+		(lib_id "cnc:CONN_2x03_OE")
+		(at 124.46 271.78 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d797926c-d523-4f81-8721-0b26bca5456c")
+		(property "Reference" "J12"
+			(at 120.65 255.28 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Mini-Fit 2x3 - toolsetter + over-travel"
+			(at 120.65 257.78 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Connector_Molex:Molex_Mini-Fit_Jr_5566-06A_2x03_P4.20mm_Vertical"
+			(at 124.46 271.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 124.46 271.78 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 124.46 271.78 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "68133195-a5da-45bc-b5bd-44ce0da682a2")
+		)
+		(pin "2"
+			(uuid "5a3d2246-987e-4144-a241-fd6b2d184ba9")
+		)
+		(pin "3"
+			(uuid "87ad599a-a45c-4718-9f90-36829ec3f454")
+		)
+		(pin "4"
+			(uuid "9ba59781-93fe-40e1-a0d7-3600a52bb091")
+		)
+		(pin "5"
+			(uuid "e5dffcca-50fb-4aac-91bb-883c1900a2f5")
+		)
+		(pin "6"
+			(uuid "faed1aa0-3dfc-4929-898e-b0f8c409804a")
+		)
+		(instances
+			(project "interface-board"
+				(path "/0904370f-0d99-4a17-8b43-75be33a1bcf7"
+					(reference "J12")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "+12V"
+		(shape passive)
+		(at 116.84 269.24 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "d2d5dd4f-7e23-4682-bd75-0b1f51055194")
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 116.84 271.78 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "a788bd43-5847-4848-9579-5fa1d49a6d46")
+	)
+	(global_label "ESTOP"
+		(shape passive)
+		(at 116.84 274.32 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "ad98b3bf-9a27-4a77-98f5-6519e91082b8")
+	)
+	(global_label "TS"
+		(shape passive)
+		(at 132.08 269.24 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "52489f4f-c411-4505-ab6c-b5cf5cb1177c")
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 132.08 271.78 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "90cfa867-c487-4ceb-a7f3-1f0d5470c800")
+	)
+	(global_label "ESTOP_OUT"
+		(shape passive)
+		(at 132.08 274.32 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a36a8760-f29b-4b20-8400-366577e1059b")
+	)
+	(symbol
+		(lib_id "cnc:CONN_1x02")
+		(at 299.72 480.99 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "4f7a7840-ba95-4ca4-8e70-57e2ea915278")
+		(property "Reference" "JP6"
+			(at 295.91 464.49 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "jumper - TS over-travel bypass, shunt when unplugged"
+			(at 295.91 466.99 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
+			(at 299.72 480.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 299.72 480.99 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 299.72 480.99 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d8238dc9-04fa-49a9-91c6-ced12aa1ba99")
+		)
+		(pin "2"
+			(uuid "55c570b3-a256-4ae5-b0f1-44607eef95a5")
+		)
+		(instances
+			(project "interface-board"
+				(path "/0904370f-0d99-4a17-8b43-75be33a1bcf7"
+					(reference "JP6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "ESTOP"
+		(shape passive)
+		(at 293.37 479.72 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "cd006df9-b581-4f49-8b1d-93ad6367fe64")
+	)
+	(global_label "ESTOP_OUT"
+		(shape passive)
+		(at 293.37 482.26 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "c8afdba6-81fd-4971-af0c-c2cc9b698842")
 	)
 	(sheet_instances
 		(path "/"

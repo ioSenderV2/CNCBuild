@@ -15,13 +15,14 @@ the E-stop contactor's block. See
 | File | |
 |---|---|
 | `interface-board.kicad_sch` | The schematic. Symbols are **embedded** (`lib_symbols`), so it needs no external libraries. |
-| `interface-board.kicad_pcb` | **REV C, this branch: 121 x 104.5 mm, FOUR layers** - same outline, stackup and corner M3 holes as Rev B (22,4 / 117.3,4 / 5,99.8 / 117.3,99.8 from the top-left; [`../../../docs/drawings/board-mounting.html`](../../../docs/drawings/board-mounting.html) is the drilling drawing). **Top half MACHINE IN, bottom half RP23 OUT; no 36 V on it.** Rev C adds the five alarm-OR jumpers, swaps 12 V OUT and the UART1 header, and renames SPIN_PWM - the Rev C section below is the record. **The rev-b branch holds Rev B as ordered; main still holds Rev A** (210 x 94, 2 layers) - the boards in hand. |
+| `interface-board.kicad_pcb` | **REV C, this branch: 121 x 104.5 mm, FOUR layers** - same outline, stackup and corner M3 holes as Rev B (22,4 / 117.3,4 / 5,99.8 / 117.3,99.8 from the top-left; [`../../../docs/drawings/board-mounting.html`](../../../docs/drawings/board-mounting.html) is the drilling drawing). **Top half MACHINE IN, bottom half RP23 OUT; no 36 V on it.** Rev C adds the five alarm-OR jumpers, swaps 12 V OUT and the UART1 header, renames SPIN_PWM - and since 2026-12-01 carries the toolsetter as a 6-circuit Mini-Fit with the over-travel pair in series in the e-stop run (JP6 bypass) - the Rev C section below is the record. **The rev-b branch holds Rev B as ordered; main still holds Rev A** (210 x 94, 2 layers) - the boards in hand. |
 | `interface-board.pretty/` | Project footprints for the two parts KiCad's libraries lack: the 85508 jack and the 3P single-row header, both taken from the committed Molex drawings. |
 | `route.py` | Regenerates ALL copper from the placed footprints - the Rev B rewrite of the channel router. Owns every track on the board; re-run it after moving a part, then refill zones via the DRC command below. GND and +12V are inner-plane zones and route themselves (every pad on both nets is through-hole); signals run as F.Cu verticals into packed B.Cu lane corridors. **Finds the board beside itself** - it carried a hard-coded Windows path until 2026-11-14 and now runs from either machine. Verticals cross a connector row on searched columns, 0.70 mm apart - track-past-via, not just track-track - with jogs in the gap above the row. |
 | `fab/oshpark/` | Manufacturing outputs for **OSH Park**: gerbers (Protel extensions), Excellon drill, and `interface-board-oshpark.zip` - the one file their upload takes. Board is 210 x 94, 2 layers; their standard 1.6 mm matches the 85508 jack's 1.57 tooling. **Rev A ordered 2026-11-03**, OSH Park order xPBWS3rt, $164.95 for 3 with FedEx 2 Day - this zip is what was uploaded; the order is recorded in [`orders/`](../../../orders/README.md), where the invoice PDF is kept out of git. Regenerate after any board change with the two kicad-cli export commands, then re-zip. |
 | `fab/oshpark-revc/` | **Rev C quote package - built 2026-11-26, NOT ordered.** `interface-board-revc-oshpark.zip`, 13 files, same layer set and framing as Rev B's package; regenerate with `make-fab-revc.ps1`. |
 | `make-fab-revc.ps1` | Builds the Rev C quote package - DRC with refill and parity first, refuses to build if it is not clean, keeps the drill map out of the zip. |
 | `rev-c-changes.py` | **The Rev C one-shot, 2026-11-26**: J19 to a row-B terminal block, J37 stood up in row A, the SPIN_0_10V rename, and JP1-JP5 placed. Refuses a board that already carries JP1. Kept as the record, including the three jumper placements that failed routing and why. |
+| `toolsetter-6p.py` | **The toolsetter one-shot, 2026-12-01**: J12 to a pegless Mini-Fit 2x3 carrying the DM26's six conductors, DOOR renamed TS, the over-travel pair in series in the e-stop run (new net ESTOP_OUT), JP6 the bypass jumper in row B, and J14 west and pegless to open the routing window. Refuses a board that already carries JP6. Kept as the record, including the two JP6 placements that failed routing and the peg arithmetic. |
 | `fab/oshpark-revb/` | **Rev B manufacturing outputs - ORDERED 2026-11-15**, OSH Park order G6Jj6s46, 3 boards on Four Layer Super Swift, $429.80 with UPS Next Day Air - this zip is what was uploaded; the order is recorded in [`orders/`](../../../orders/README.md), invoice kept out of git. `interface-board-revb-oshpark.zip` is the single file their upload takes: 13 files, all four copper layers (`.gtl` `.g1` `.g2` `.gbl`), masks, silks, `.gm1` outline and the Excellon drill. The drill **map** is written alongside but deliberately kept **out of the zip** - it is a `.gbr` and their uploader can mistake it for a copper layer. Outline read from the plotted gerber: **x 5..126 by y 5..109.5 - 121.00 x 104.50 mm, 19.6 sq in.** Regenerate after any board change **with `make-fab-revb.ps1`**, which keeps the refill and the map-exclusion from being forgotten. **Rev A's order record in `fab/oshpark/` is not touched by this.** |
 | `silk.py` | Regenerates every free silkscreen label (function names, per-terminal signal names). Owns all board text - edit its tables, not the board. |
 | `interface-board.kicad_pro` | Project wrapper. |
@@ -53,20 +54,21 @@ the E-stop contactor's block. See
 | Machine side (top-entry, through the lid) | Controller side |
 |---|---|
 | 5x RJ45 vertical, one cat6 per stepper - column order **X, Y1, Y2, Z, B**, each with its limit 3P stacked below it | 2x10 IDC ribbon to RP23 **J20** (pin-for-pin), middle of row A |
-| Mini-Fit Jr 3P - 3D probe (12 V), 3P - toolsetter (12 V) | 2x3 IDC ribbon to RP23 **J24** servo alarms, west end of row A |
+| Mini-Fit Jr 3P - 3D probe (12 V); **Mini-Fit Jr 2x3 - toolsetter, since the toolsetter-6p change**: north row 12V / TS / GND, south row GND / OT / OT - all six DM26 conductors in one plug, no field splices | 2x3 IDC ribbon to RP23 **J24** servo alarms, west end of row A |
 | 2x Mini-Fit Jr 2P - touch probes | Mini-Fit Jr 2P - 12 V IN (latched, so a pulled feed has no bare conductor); **12 V OUT is a 3.5 mm 2P TB on the bottom edge since Rev C**, +12V / G on its silk |
 | 2x Mini-Fit Jr 2P - mist, flood | 3.5 mm TBs, one position per signal with silk names: limits 5P, VFD 4P (EN / G / G / 0-10V), probe + door 2P |
 | Mini-Fit Jr 4P - VFD (Enable, GND, GND, 0-10 V) | 3.5 mm TBs passing the new inputs through: mist 2P, flood 2P, control 4P; UART1 leaves on a **1x4 2.54 mm header standing at the east end of row A since Rev C** - dupont jumpers straight to the RP23's 4-pin UART header |
-| **JP1-JP5 - the alarm wire-OR jumpers**, one per axis zone in X / Y / A / Z / B order: all five shunts fitted ties the five AL lines together and **J17 pin 1 is the one alarm out for a Teensy's single motor-fault input**; shunts off = five separate alarms on the ribbon, as the RP23 expects | |
+| **JP1-JP5 - the alarm wire-OR jumpers**, one per axis zone in X / Y / A / Z / B order: all five shunts fitted ties the five AL lines together and **J17 pin 1 is the one alarm out for a Teensy's single motor-fault input**; shunts off = five separate alarms on the ribbon, as the RP23 expects | **JP6 - the toolsetter over-travel bypass**, west end of row B: the e-stop run goes J32.3 - J12's OT pair - J36.3 in series through the board; **shunt fitted = no toolsetter plugged, loop closed; shunt off = the DM26's NC over-travel contact is live in the chain.** Unplugged with the shunt off asserts e-stop - it fails safe |
 | Mini-Fit Jr 4P - cycle start / feed hold / e-stop / spare | 5x 2.54 mm header, **GND / Step / Dir / Enable** per axis - jumper to a Teensy T41U5XBB instead of the ribbon |
 | Mini-Fit Jr 4P - UART1 for CAN, **TX / RX / 3.3V / GND** | |
 | **4-pin fan header - RAD FAN (J60)**, always-on 12 V: the external fan on the coolant radiator. In the top half, under the Z column, because its lead comes in through the lid like a machine cable | **4-pin fan header - CASE FAN (J61)**, always-on 12 V: the 40 mm Noctua inside the case. East end of row A, beside the 12 V pair - its lead never leaves the enclosure |
 
 **Y1 drives the controller's Y, Y2 drives A.** The three touch/3D probe signals are
-wired-OR onto one PROBE net; the toolsetter goes to DOOR **on this board** - ⚠ but at the
-RP23 the DR output's run lands on the **B LIMIT input, not the Door terminal**: in the
-ganged-Y build Door's GPIO8 is the motor-fault input and the toolsetter is GPIO2, the freed
-LIMB pin - proven 2026-12-01 when a puck press on Door threw Motor fault, see
+wired-OR onto one PROBE net; **the toolsetter net is TS since the toolsetter-6p change**
+(it was DOOR, and the firmware never had a door input on this run) - ⚠ at the RP23 the TS
+output's run lands on the **B LIMIT input, not the Door terminal**: in the ganged-Y build
+Door's GPIO8 is the motor-fault input and the toolsetter is GPIO2, the freed LIMB pin -
+proven 2026-12-01 when a puck press on Door threw Motor fault, see
 [`../../dm26-toolsetter.md`](../../dm26-toolsetter.md). Mist, flood, control and
 UART1 pass straight through, connector to output terminal, position for position -
 UART1's output being the 1x4 header rather than a screw block.
@@ -85,6 +87,13 @@ continuity and works, and costs only signal integrity. Drive-end terminals and t
 reasoning are in [`../../hbt57112c-drives.md`](../../hbt57112c-drives.md).
 
 **3P pin order**: 1 = 12 V, 2 = signal, 3 = GND - matches the SN04's brown/black/blue.
+
+**Toolsetter 2x3 pin order** (J12, DM26 wire colors): north row **1 = 12 V (red),
+2 = TS (brown), 3 = GND (gray)**; south row **4 = GND (orange), 5 = ESTOP in (green),
+6 = ESTOP out (blue)** - each supply-row conductor sits over its return-row partner.
+The over-travel pair is a floating series link in the e-stop loop, not a
+ground-referenced input - see the JP6 row above and
+[`../../dm26-toolsetter.md`](../../dm26-toolsetter.md).
 
 ⚠ **The limits TB and the RP23 disagree on column order - proven the hard way, 2026-11-30.**
 The interface board's limit terminal blocks run **X Y A Z** (the board's column order), the
@@ -149,13 +158,13 @@ at the DIN blocks.
 **J20 is a skipped reference.** On this bench "J20" means the RP23's stepper header;
 two J20s in one enclosure invites miswiring.
 
-## Status: verified against KiCad 10.0.8, Rev C, 2026-11-26
+## Status: verified against KiCad 10.0.8, Rev C + toolsetter-6p, 2026-12-01
 
 | Check | Result |
 |---|---|
 | ERC | **0 errors.** Warnings are library-not-configured notices - the symbols and footprints are embedded, so they carry nothing |
-| `netlist.txt` | **All 42 nets, plus the four no-connect pads of the fan headers** - 46 entries, 172 pads, planes included, written straight from the routed board. SPIN_0_10V carries its new name; the five AL nets each gained their jumper pad and AL_X carries the rail. FLAG: **this is no longer an independent check.** It was one while `generate.py` produced both; now that KiCad owns the schematic the file can only be derived from it, so it is documentation, not corroboration. |
-| PCB DRC with schematic parity, **all severities** | **0 errors, 0 unconnected, 0 parity issues.** 74 warnings: silk over copper (the jumper and UART labels joined Rev B's 41), the 5 jack pin-1 dots near the top edge, 4 library notices, and text-height notes on the small 0.7 mm labels. FLAG (kept from Rev B): **a "0 parity issues" at error severity once hid 178 net-name warnings** - the labels are global now, so run it at all severities to keep the zero honest |
+| `netlist.txt` | **All 43 nets, plus the four no-connect pads of the fan headers** - 47 entries, 177 pads, planes included, written straight from the routed board. TS carries the toolsetter (DOOR's old run, renamed), ESTOP stops at J12.5/JP6.1 and **ESTOP_OUT** carries the far side of the series pair to J36.3. FLAG: **this is no longer an independent check.** It was one while `generate.py` produced both; now that KiCad owns the schematic the file can only be derived from it, so it is documentation, not corroboration. |
+| PCB DRC with schematic parity, **all severities** | **0 errors, 0 unconnected, 0 parity issues.** 79 warnings: 50 silk over copper, 13 text-height notes on the small 0.7 mm labels, 7 silk-on-silk touches, 5 silk clipped at the board edge, 4 library notices - the same cosmetic classes Rev C carried at 74. FLAG (kept from Rev B): **a "0 parity issues" at error severity once hid 178 net-name warnings** - the labels are global now, so run it at all severities to keep the zero honest |
 
 Reproduce with:
 
@@ -183,20 +192,24 @@ kicad-cli pcb drc --schematic-parity --severity-all --refill-zones --save-board 
    | Position | Part | Qty |
    |---|---|---|
    | RJ45 vertical (J1-J5) | Molex **85508-5001** - top entry, THT, Cat5e, shielded (the tab holes are **unplated with no net** - read off the board file, both revs - so the shield floats; the patch cables are UTP, so it carries nothing), no magnetics, 16.85 mm tall. 10 ordered 2026-11-03, Mouser order 40971773. NOT the sensor board's jack - that stays the unshielded 69255-004LF, whose end must float | 5 |
-   | 3P single row (J6-J12) | Molex **39-30-1039** - 5566, vertical, peg lock. 20 ordered 2026-11-03, Mouser order 40971773 | 7 |
+   | 3P single row (J6-J11) | Molex **39-30-1039** - 5566, vertical, peg lock. 20 ordered 2026-11-03, Mouser order 40971773. **J12 left this row in the toolsetter-6p change** | 6 |
+   | 2x3 dual row, **PEGLESS** (J12 toolsetter) | 5566 6-circuit **without pegs** (the -06A drawing row) - pegged pegs land dead on the X bundle streets at every legal position, `toolsetter-6p.py` has the arithmetic. Exact Molex number picked at order time, or clip the pegs off a pegged part - **to order** | 1 |
    | 4P dual row 2x2 (J15, J32, J33) | Molex **39-29-9047** (5566-04A2, tin, with pegs) - **10 ordered from Digi-Key 2026-11-20**, after the bag proved the 46999-0621s are 1x2: Molex drawing 55660021-SD was right, 46999-0621 is 5566-02A2MS-210, 2 circuits, and all 30 bought (10 on 2026-11-02, 20 on 2026-11-13) miss the 04A2 footprint - peg holes 13.60 apart against the 2-circuit part's 9.40. Matte tin 46999-0502 stayed a non-option at Mouser minimum 4800 | 3 |
-   | 2P dual row (J13, J14, J30, J31, **J18 12 V in**) | Molex **39-29-9027** - 2 ckt vertical with peg, tin. 10 ordered 2026-11-02 (Mouser 40971389), 25 more 2026-11-13; the first order's 39-31-0027 is 10 spare 2-ckt without peg, which also fit these footprints. **J19 left this row in Rev C** - 12 V OUT is a TB now, so one fewer housing-and-terminals set gets made up | 5 |
+   | 2P dual row (J13, J30, J31, **J18 12 V in**) | Molex **39-29-9027** - 2 ckt vertical with peg, tin. 10 ordered 2026-11-02 (Mouser 40971389), 25 more 2026-11-13. **J19 left this row in Rev C** - 12 V OUT is a TB now, so one fewer housing-and-terminals set gets made up | 4 |
+   | 2P dual row, **PEGLESS** (J14 touch probe 2) | **39-31-0027, the 10 spares from the first order** - J14 moved west into the row-4 gap in the toolsetter-6p change, where pegs land on the X streets; the pegless spares fit the 5566-02A footprint exactly - from stock | 1 |
    | 3.5 mm TB 2P (J23, J34, J35, **J19 12 V out** - Rev C) | KF350-class screw block, 4Ucon pattern - **to order** | 4 |
    | 3.5 mm TB 4P (J22, J36) | same family - **to order** | 2 |
    | 3.5 mm TB 5P (J21) | same family - **to order** | 1 |
    | Pin header 1x04 2.54 mm (J40-J44, J37 UART1 out) | any breakaway header - **to order or from stock** | 6 |
    | 4-pin fan header (J60 radiator fan, J61 case fan) | Molex **47053-1000** class - the keyed 2.54 mm PC fan header, KiCad's `FanPinHeader_1x04`. The footprint drills a 1.1 mm locating hole beside pin 3; a part with no peg simply leaves it empty - **to order** | 2 |
-   | Pin header 1x02 2.54 mm (JP1-JP5, alarm-OR jumpers - Rev C) | any breakaway header, plus **5 standard 2.54 mm shunts** - from stock | 5 |
+   | Pin header 1x02 2.54 mm (JP1-JP5 alarm-OR, **JP6 over-travel bypass**) | any breakaway header, plus **6 standard 2.54 mm shunts** - from stock | 6 |
 
    Cable-end housings (5557, take the 5556 terminals already in stock): 3P single row
-   **39-01-4031**, 4P single row **39-01-4041**, 2P dual row **39-01-2025** family.
-   There is no 2P in the 5566 single-row range - it starts at 3 circuits, which is why
-   the touch probes are dual-row and self-key by shape against the 3P sockets.
+   **39-01-4031**, 4P single row **39-01-4041**, 2P dual row **39-01-2025** family, and
+   **one 6-circuit dual row for the toolsetter's DM26 cable** - exact number picked at
+   order time with the pegless header. There is no 2P in the 5566 single-row range - it
+   starts at 3 circuits, which is why the touch probes are dual-row and self-key by
+   shape against the 3P sockets.
 
    NOTE: **THE TWO 12 V FEEDS NEED CABLE-END HOUSINGS, WHICH SCREW BLOCKS DID NOT** - two
    more 2P dual-row. That is the whole ordering consequence of the connector change.
@@ -212,8 +225,8 @@ kicad-cli pcb drc --schematic-parity --severity-all --refill-zones --save-board 
 ## Rev C - change list, opened 2026-11-25; IN COPPER 2026-11-26
 
 **His call, 2026-11-25: Rev C starts as a design pass on this branch (rev-c).** Nothing is
-ordered. SETTLED 2026-11-26: **all four changes are designed in** - placed, routed,
-silkscreened, ERC and DRC clean, and the quote package is built in
+ordered. SETTLED 2026-11-26, extended 2026-12-01: **all five changes are designed in** -
+placed, routed, silkscreened, ERC and DRC clean, and the quote package is built in
 [`fab/oshpark-revc/`](fab/oshpark-revc). [`rev-c-changes.py`](rev-c-changes.py) is the
 one-shot record of how they went on. **No order has gone out.** Rev B's fab package in
 `fab/oshpark-revb/` is an order record and is not touched. Still owed before the alarm-OR
@@ -248,6 +261,21 @@ HBT alarm output - bench-session §6's stall.
    against the jumpers. Routing-wise the jumpers cost zero crossings: pin 1 taps its
    AL bundle street through a B.Cu stub and a via on the street line, and the AL_X
    rail threads the top half on B.Cu, which nothing else uses up there.
+5. SETTLED, IN COPPER 2026-12-01: **the toolsetter formalized - J12 is a Mini-Fit Jr 2x3
+   and the DM26's over-travel pair runs in series through the board.** His call,
+   2026-12-01, after the DM26 landed on splices (the field story is
+   [`../../dm26-toolsetter.md`](../../dm26-toolsetter.md)). The DOOR net renamed to TS;
+   a new ESTOP_OUT net carries the far side of the series pair: J32.3 (DVRD in) - ESTOP -
+   J12.5 | over-travel contact | J12.6 - ESTOP_OUT - J36.3 (out to the RP23), with **JP6**
+   bridging ESTOP to ESTOP_OUT at the west end of row B - shunt on with no toolsetter,
+   off with one plugged; a half-seated plug asserts e-stop, failing safe. Fallout, all
+   designed in: **J12 and J14 go pegless** (pegged bodies put pegs on the X bundle
+   streets), **J14 slid west to x 31** so J12's three descents got the row-4 window -
+   the pegless 2P spares from the first order fit it - and the limits/PRB-TS silk reads
+   TS. [`toolsetter-6p.py`](toolsetter-6p.py) is the one-shot record, including the two
+   JP6 placements that failed routing. ERC/DRC clean, quote package rebuilt. **The
+   enclosure lid follows the board**: TOUCH 2's cutout moved with J14 and the toolsetter
+   cutout grew to the 2x3 - `mech/` regenerated.
 
 ---
 

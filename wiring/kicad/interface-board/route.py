@@ -486,6 +486,13 @@ def route_down(r, bands, x, y, stop_y, net, width=SIG_W, prefer=None):
             near_c = sorted(c for c in b.cols if abs(c - x) < 8)
             print(f"   {b.name} blocked {near_b} cols {near_c} "
                   f"candidates {b.candidates(x)}")
+        if not crossing:
+            # a source that crosses no band (row B area) has no columns to
+            # search - print what blocks the straight run and let the
+            # caller's sidesteps retry
+            why = r.path_blocker([(x, y), (x, stop_y)], net, SIG_W, pcbnew.F_Cu)
+            print(f"   no bands crossed; straight run: {why}")
+            return None
         last = crossing[-1]
         for c in last.candidates(x)[:6]:
             why = r.path_blocker([(c, last.y0 - 1.0), (c, stop_y)],
@@ -776,7 +783,10 @@ def main():
                     raise RuntimeError(f"LIM descent failed: {name}")
                 sources.append((pre[:-1] + pts, pts[-1][0]))
             elif ref in ("J11", "J12", "J13", "J14", "J30", "J31",
-                         "J15", "J32", "J33"):
+                         "J15", "J32", "J33", "JP6"):
+                # JP6, the over-travel bypass, descends like a misc input:
+                # unlike JP1-JP5 neither of its pads sits on a street, so
+                # both ESTOP and ESTOP_OUT drop from it to corridor S
                 own = fp_pads[ref]
                 below = any(abs(ox - x) < 1.0 and oy > y + 1.0
                             for (ox, oy, on) in own.values())

@@ -35,7 +35,10 @@ LABELS = [
     ("B",  111.0, 38.4, 1.4, 0),
     # misc input row 3, labels between the rows
     ("CONTROL",    14.4, 54.15, 0.9, 0),
-    ("TOOLSETTER", 38.9, 54.15, 0.9, 0),
+    # the 2x3 since the toolsetter-6p change: north row supply + signal,
+    # south row the over-travel pair in series in the e-stop loop
+    ("TOOLSETTER", 38.2, 53.9, 0.9, 0),
+    ("N 12V TS G - S G OT OT", 38.2, 55.35, 0.7, 0),
     # SPINDLE until Rev C: the connector feeds the VFD's control terminals and
     # the label now says so - his, 2026-11-25
     ("VFD",        62.9, 54.15, 0.9, 0),
@@ -53,9 +56,17 @@ LABELS = [
     ("Z OR", 92.5, 42.4, 0.7, 0),
     ("B OR", 118.9, 42.4, 0.7, 0),
     ("ALARM WIRE-OR - 5 SHUNTS = ONE ALARM OUT ON J17 PIN 1", 65.5, 67.4, 0.7, 0),
+    # JP6, the over-travel bypass, horizontal at the west end of row B -
+    # the e-stop loop runs through the toolsetter's NC over-travel pair,
+    # and the shunt closes it when no toolsetter is plugged. Row B because
+    # its risers reach corridor S crossing no connector row; the row-4 gap
+    # near J12 starved the CONTROL descents and failed routing.
+    ("TS OT", 16.77, 100.9, 0.7, 0),
+    ("SHUNT WHEN NO TOOLSETTER", 14.5, 107.3, 0.7, 0),
     # misc input row 4, labels below
     ("TOUCH 1", 15.4, 68.8, 0.9, 0),
-    ("TOUCH 2", 38.9, 68.8, 0.9, 0),
+    # TOUCH 2 slid west with J14 (pegless, x 31) in the toolsetter-6p change
+    ("TOUCH 2", 31.0, 68.8, 0.9, 0),
     ("MIST",    62.9, 68.8, 0.9, 0),
     ("FLOOD",   86.9, 68.8, 0.9, 0),
     ("UART1",  111.5, 68.8, 0.9, 0),
@@ -97,7 +108,7 @@ LABELS = [
     # and the east slot is the 12 V OUT block that took the UART header's place
     ("CONTROL", 29.25, 100.15, 0.85, 0),
     ("LIMITS",  47.5, 100.15, 0.85, 0),
-    ("PRB DR",  62.25, 100.15, 0.85, 0),
+    ("PRB TS",  62.25, 100.15, 0.85, 0),
     ("VFD",     75.25, 100.15, 0.85, 0),
     ("MIST",    87.75, 100.15, 0.85, 0),
     ("FLOOD",   96.75, 100.15, 0.85, 0),
@@ -115,7 +126,7 @@ TB_PINS = {
     24.0:  (3.5, ["CS", "FH", "ES", "SP"]),     # J36 control
     # J21 limits land on the controller too, so they carry the same mapping
     40.5:  (3.5, ["X", "Y1=Y", "Y2=A", "Z", "B"]),
-    60.5:  (3.5, ["PRB", "DR"]),                # J23
+    60.5:  (3.5, ["PRB", "TS"]),                # J23
     # the fourth terminal is the 0-10 V speed command and says so since
     # Rev C - PWM was never the signal there
     70.0:  (3.5, ["EN", "G", "G", "0-10V"]),    # J22 VFD
@@ -129,7 +140,10 @@ TB_PIN_Y = 97.9           # just above the row B terminals
 # onto the body center (visible bare, covered assembled - the label is what
 # matters with the connector in place). Offset from footprint anchor, mm.
 REF_ON_BODY = {
-    "J11": (0.0, -0.9), "J12": (0.0, -0.9),
+    "J11": (0.0, -0.9),
+    # J12 is the 2x3 since toolsetter-6p: anchor is pad 1, body center
+    # sits a column east and between the rows, like J15's offset style
+    "J12": (4.2, 3.25),
     "J13": (0.0, 3.25), "J14": (0.0, 3.25), "J30": (0.0, 3.25), "J31": (0.0, 3.25),
     "J15": (2.1, 3.25), "J32": (2.1, 3.25), "J33": (2.1, 3.25),
     "J21": (7.0, 0.1), "J22": (5.25, 0.1), "J23": (1.75, 0.1),
@@ -144,6 +158,9 @@ REF_ON_BODY = {
     # third value forces the text horizontal whatever the part's rotation.
     "JP1": (1.27, 0.0, 0), "JP2": (1.27, 0.0, 0), "JP3": (1.27, 0.0, 0),
     "JP4": (-1.45, 0.0, 0), "JP5": (1.27, 0.0, 0),
+    # JP6 lies horizontal in row B, rotated +90: local (dx,dy) lands at
+    # board (dy,-dx), so this puts the ref between its two pads
+    "JP6": (0.0, 1.27, 0),
     # the radiator fan header stands on end, rotated -90: local (dx,dy) lands
     # at board (-dy,dx), so this puts the ref east of the body, mid-height
     "J60": (3.8, -5.5),

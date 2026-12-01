@@ -90,6 +90,20 @@ nothing - the toolsetter and the probe are cleanly separate inputs, which was th
 point of the split. **$6=3 is the keeper** - his, same day: the invert setting is a mask in
 this build, bit 0 the probe (the touch-plate keeper from 2026-11-30), bit 1 the toolsetter.
 
+## Rev C formalizes all of this - designed in 2026-12-01, not ordered
+
+Everything below describes the wiring on the boards in hand (Rev A/B), which runs on two
+field splices. **The Rev C board design now carries the whole device properly**, his call
+2026-12-01: J12 is a **Mini-Fit Jr 2x3** taking all six DM26 conductors in one plug -
+north row 12V / TS / GND (red, brown, gray), south row GND / OT / OT (orange, green,
+blue) - the DOOR net is renamed **TS**, and the **over-travel pair runs in series through
+the board's e-stop path** with a bypass jumper (**JP6**: shunt fitted = no toolsetter,
+loop closed; shunt off = the NC contact live in the chain; a half-seated plug asserts
+e-stop, failing safe). The board-side record, the pegless-connector reasoning and the
+routing story are in the interface board's
+[`README`](kicad/interface-board/README.md) and `toolsetter-6p.py`. Until a Rev C board
+is ordered and built, the splice wiring below stays what the machine runs.
+
 ## Over-travel into the e-stop loop
 
 His call, 2026-12-01: **the green/blue pair goes in series with the DVRD-36's contact on the
