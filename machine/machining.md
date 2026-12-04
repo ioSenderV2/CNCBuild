@@ -9,7 +9,19 @@
 SETTLED: **There is no mill trip - his, 2026-11-28.** Every remaining accurate hole is drilled at
 home on the **mag drill**. The **Z plate** and the **X carriage plate** are back from the waterjet
 with rough holes to drill out, counterbore and tap; the **Z stop block** and the **two X gantry
-shelf supports** are still to be machined. The two **front fins**, the two **X end plates** and
+shelf supports** are still to be machined.
+
+🔴 **THE X CARRIAGE PLATE CAME BACK AS THE RETIRED REVISION - found 2026-12-04, tape on the
+part.** The plate measures **154 across: the 2026-10-26 drawing (407 x 154, rail rows 20/134,
+holes drawn at finished 4.2/5.2)**, not the 430 x 170 that was ordered. The order email
+(W054286, 2026-11-02) attached the CORRECT new DXF - byte-identical to the repo's - and the
+shop's own work order receipt reads 16.929 x 6.693 in, which IS 430 x 170; the part matches
+neither, only the file from the October quoting round that carried the same name. So the shop
+cut from the file they already had, against their own work order. **The Z plate in the same
+order was cut to the CURRENT drawing** (180 x 170), which assumes the new Z rail pitch of 116;
+the old carriage revision puts the rails at 114, so the two delivered parts disagree by 2 mm
+across the rail pair. The tell on the bench: the old revision has **no o2 pilots at all** -
+its small holes were drawn at 4.2 and 5.2. The two **front fins**, the two **X end plates** and
 the three **interposer bars** are made and **bolted on the machine**. The Lagun material below
 stands as the record of the plan the waterjet and the mag drill overtook.
 
