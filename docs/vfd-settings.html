@@ -72,28 +72,20 @@ figcaption .fn { display:block; font:8pt Consolas,"Courier New",monospace; color
 <body><div class="page">
 
 <section class="chapter" id="vfd-settings">
-<h1 id="vfd-settings-copy-the-megavs-setup-to-this-machine">VFD settings — copy the MegaV's setup to this machine</h1>
-<p>Both machines run the same drive, a Huanyang HY02D223B, on the same 2.2 kW 80 mm water-cooled
-spindle. The MegaV's drive is already programmed; the drive has no export or keypad-copy
-function, so the way to move the settings is to read the MegaV's panel against the factory
-defaults below and key whatever differs into this machine's drive.</p>
+<h1 id="vfd-settings-how-this-drive-is-programmed">VFD settings — how this drive is programmed</h1>
+<p>The drive is a Huanyang HY02D223B on the 2.2 kW 80 mm water-cooled spindle — the same drive and
+spindle as the MegaV, and the MegaV's settings were copied over at the panel, so the two machines
+are programmed alike. Everything below marked factory was left at its default; the set values are
+as keyed in at this machine's panel.</p>
 <p>The programming procedure (entering a PD number, viewing and changing its value) is on pages
 16–17 of the manual: manufacturer-assets/Huanyang-HY02D223B-VFD-Manual.pdf.</p>
-<h2 id="the-walk">The walk</h2>
-<p>At the MegaV panel, bring up each parameter below and write its value in the MegaV column.
-Anything that differs from the factory default is a setting that was changed. Then key those
-values into this machine's drive and record them in the last column — once that column is
-filled, this file is the record of how this machine's drive is programmed.</p>
-<p>Defaults marked (model) come from the model table on manual page 22, row A02D223B — the
-2.2 kW 220 V frame. The others come from each parameter's own description.</p>
 <table>
 <thead>
 <tr>
 <th>Parameter</th>
 <th>Name</th>
 <th>Factory default</th>
-<th>MegaV</th>
-<th>This machine</th>
+<th>Set to</th>
 </tr>
 </thead>
 <tbody>
@@ -101,346 +93,299 @@ filled, this file is the record of how this machine's drive is programmed.</p>
 <td>PD000</td>
 <td>Parameter lock</td>
 <td>0</td>
-<td></td>
-<td></td>
+<td>factory</td>
 </tr>
 <tr>
 <td>PD001</td>
 <td>Source of run commands</td>
 <td>0 (operator)</td>
-<td></td>
-<td></td>
+<td><strong>1</strong> (external terminal)</td>
 </tr>
 <tr>
 <td>PD002</td>
 <td>Source of operating frequency</td>
 <td>0 (operator)</td>
-<td></td>
-<td></td>
+<td><strong>1</strong> (external terminal)</td>
 </tr>
 <tr>
 <td>PD003</td>
 <td>Main frequency</td>
 <td>0.00 Hz</td>
-<td></td>
-<td></td>
+<td><strong>400</strong></td>
 </tr>
 <tr>
 <td>PD004</td>
 <td>Base frequency</td>
 <td>50.00 Hz</td>
-<td></td>
-<td></td>
+<td><strong>400</strong></td>
 </tr>
 <tr>
 <td>PD005</td>
 <td>Max operating frequency</td>
 <td>50.00 Hz</td>
-<td></td>
-<td></td>
+<td><strong>400</strong> = 24,000 rpm</td>
 </tr>
 <tr>
 <td>PD006</td>
 <td>Intermediate frequency</td>
 <td>2.50 (50 Hz) / 3.0 (60 Hz)</td>
-<td></td>
-<td></td>
+<td>factory</td>
 </tr>
 <tr>
 <td>PD007</td>
 <td>Min frequency</td>
 <td>0.50 Hz</td>
-<td></td>
-<td></td>
+<td>factory</td>
 </tr>
 <tr>
 <td>PD008</td>
 <td>Max voltage</td>
 <td>220 V</td>
-<td></td>
-<td></td>
+<td>factory</td>
 </tr>
 <tr>
 <td>PD009</td>
 <td>Intermediate voltage</td>
 <td>13.0 V (model)</td>
-<td></td>
-<td></td>
+<td>factory</td>
 </tr>
 <tr>
 <td>PD010</td>
 <td>Min voltage</td>
 <td>6.5 V (model)</td>
-<td></td>
-<td></td>
+<td>factory</td>
 </tr>
 <tr>
 <td>PD011</td>
 <td>Frequency lower limit</td>
 <td>0.00 Hz</td>
-<td></td>
-<td></td>
+<td>factory</td>
 </tr>
 <tr>
 <td>PD014</td>
 <td>Accel time 1</td>
 <td>10 s (model)</td>
-<td></td>
-<td></td>
+<td><strong>6</strong></td>
 </tr>
 <tr>
 <td>PD015</td>
 <td>Decel time 1</td>
 <td>10 s (model)</td>
-<td></td>
-<td></td>
+<td><strong>6</strong></td>
 </tr>
 <tr>
 <td>PD023</td>
 <td>Reverse rotation select</td>
 <td>1 (enabled)</td>
-<td></td>
-<td></td>
+<td><strong>0</strong> (forbidden)</td>
 </tr>
 <tr>
 <td>PD024</td>
 <td>STOP key select</td>
 <td>1 (valid)</td>
-<td></td>
-<td></td>
+<td>factory</td>
 </tr>
 <tr>
 <td>PD025</td>
 <td>Starting mode</td>
 <td>0 (from starting frequency)</td>
-<td></td>
-<td></td>
+<td>factory</td>
 </tr>
 <tr>
 <td>PD026</td>
 <td>Stopping mode</td>
 <td>0 (decelerating stop)</td>
-<td></td>
-<td></td>
+<td>factory</td>
 </tr>
 <tr>
 <td>PD027</td>
 <td>Starting frequency</td>
 <td>0.5 Hz</td>
-<td></td>
-<td></td>
+<td>factory</td>
 </tr>
 <tr>
 <td>PD028</td>
 <td>Stopping frequency</td>
 <td>0.5 Hz</td>
-<td></td>
-<td></td>
+<td>factory</td>
 </tr>
 <tr>
 <td>PD041</td>
 <td>Carrier frequency</td>
 <td>8 = 8 kHz (model)</td>
-<td></td>
-<td></td>
+<td>factory</td>
 </tr>
 <tr>
 <td>PD042</td>
 <td>Jogging frequency</td>
 <td>5.00 Hz</td>
-<td></td>
-<td></td>
+<td>factory</td>
 </tr>
 <tr>
 <td>PD044</td>
 <td>Multi-input 1 (FOR terminal)</td>
 <td>02 (forward run)</td>
-<td></td>
-<td></td>
+<td>factory</td>
 </tr>
 <tr>
 <td>PD045</td>
 <td>Multi-input 2 (REV terminal)</td>
 <td>03 (reverse run)</td>
-<td></td>
-<td></td>
+<td>factory</td>
 </tr>
 <tr>
 <td>PD046</td>
 <td>Multi-input 3 (RST terminal)</td>
-<td>10</td>
-<td></td>
-<td></td>
+<td>10 (reset)</td>
+<td><strong>14</strong> (external timer 2 start)</td>
 </tr>
 <tr>
 <td>PD047</td>
 <td>Multi-input 4 (SPH terminal)</td>
-<td>17</td>
-<td></td>
-<td></td>
+<td>17 (high speed)</td>
+<td><strong>22</strong> (multi-speed 3)</td>
 </tr>
 <tr>
 <td>PD048</td>
 <td>Multi-input 5 (SPM terminal)</td>
-<td>18</td>
-<td></td>
-<td></td>
+<td>18 (middle speed)</td>
+<td><strong>24</strong> (ramp time 2)</td>
 </tr>
 <tr>
 <td>PD049</td>
 <td>Multi-input 6 (SPL terminal)</td>
-<td>19</td>
-<td></td>
-<td></td>
+<td>19 (low speed)</td>
+<td><strong>23</strong> (ramp time 1)</td>
 </tr>
 <tr>
 <td>PD050</td>
 <td>Multi-output 1 (DRV)</td>
 <td>01 (in run)</td>
-<td></td>
-<td></td>
+<td>factory</td>
 </tr>
 <tr>
 <td>PD051</td>
 <td>Multi-output 2 (UPF)</td>
 <td>05 (set frequency reach)</td>
-<td></td>
-<td></td>
+<td>factory</td>
 </tr>
 <tr>
 <td>PD052</td>
 <td>Multi-output 3 (FA/FB/FC relay)</td>
 <td>02 (fault indication)</td>
-<td></td>
-<td>01 (in run) — pump contactor, already settled in wiring/cabinet-power-and-grounding.md</td>
+<td><strong>01</strong> (in run) — pump contactor</td>
 </tr>
 <tr>
 <td>PD053</td>
 <td>Multi-output 4 (KA/KB)</td>
 <td>00 (invalid)</td>
-<td></td>
-<td></td>
+<td>factory</td>
 </tr>
 <tr>
 <td>PD070</td>
 <td>Analog input</td>
 <td>0 (0–10 V)</td>
-<td></td>
-<td></td>
+<td>factory</td>
 </tr>
 <tr>
 <td>PD071</td>
 <td>Analog filtering constant</td>
 <td>20</td>
-<td></td>
-<td></td>
+<td>factory</td>
 </tr>
 <tr>
 <td>PD072</td>
 <td>Higher analog frequency</td>
 <td>50.00 Hz</td>
-<td></td>
-<td></td>
+<td>factory</td>
 </tr>
 <tr>
 <td>PD073</td>
 <td>Lower analog frequency</td>
 <td>0.00 Hz</td>
-<td></td>
-<td></td>
+<td>factory</td>
 </tr>
 <tr>
 <td>PD074</td>
 <td>Bias direction at higher frequency</td>
 <td>0 (positive)</td>
-<td></td>
-<td></td>
+<td>factory</td>
 </tr>
 <tr>
 <td>PD075</td>
 <td>Bias direction at lower frequency</td>
 <td>0 (positive)</td>
-<td></td>
-<td></td>
+<td>factory</td>
 </tr>
 <tr>
 <td>PD076</td>
 <td>Analog negative bias reverse</td>
 <td>0 (not allowed)</td>
-<td></td>
-<td></td>
+<td>factory</td>
 </tr>
 <tr>
 <td>PD141</td>
 <td>Rated motor voltage</td>
 <td>220 V</td>
-<td></td>
-<td></td>
+<td>factory</td>
 </tr>
 <tr>
 <td>PD142</td>
 <td>Rated motor current</td>
 <td>set from nameplate</td>
-<td></td>
-<td></td>
+<td><strong>8</strong> A</td>
 </tr>
 <tr>
 <td>PD143</td>
 <td>Motor pole number</td>
 <td>04</td>
-<td></td>
-<td></td>
+<td><strong>2</strong></td>
 </tr>
 <tr>
 <td>PD144</td>
 <td>Rated motor revolution (at 50 Hz)</td>
 <td>1440</td>
-<td></td>
-<td></td>
+<td><strong>3000</strong></td>
 </tr>
 <tr>
 <td>PD145</td>
 <td>Auto torque compensation</td>
 <td>2.0%</td>
-<td></td>
-<td></td>
+<td>factory</td>
 </tr>
 <tr>
 <td>PD146</td>
 <td>Motor no-load current</td>
 <td>40%</td>
-<td></td>
-<td></td>
+<td>factory</td>
 </tr>
 <tr>
 <td>PD147</td>
 <td>Motor slip compensation</td>
 <td>0.0</td>
-<td></td>
-<td></td>
+<td>factory</td>
 </tr>
 <tr>
 <td>PD150</td>
 <td>Auto voltage regulation</td>
 <td>1 (on)</td>
-<td></td>
-<td></td>
+<td>factory</td>
 </tr>
 <tr>
 <td>PD151</td>
 <td>Auto energy saving</td>
 <td>0 (off)</td>
-<td></td>
-<td></td>
+<td>factory</td>
 </tr>
 </tbody>
 </table>
-<p>The groups left off the list stay at factory values unless you remember touching them on the
-MegaV: accel/decel times 2–4 (PD016–PD021), DC braking (PD029–PD031), skip frequencies
-(PD056–PD059), timers and counters (PD060–PD066), PLC operation (PD080–PD117), protection
-levels (PD118–PD125), and the RS485 group (PD163–PD165) — speed control here is the 0–10 V
-analog input, not the communication port.</p>
-<h2 id="this-machines-control-scheme-for-reference-while-programming">This machine's control scheme, for reference while programming</h2>
+<p>Defaults marked (model) come from the model table on manual page 22, row A02D223B — the
+2.2 kW 220 V frame. The others come from each parameter's own description.</p>
+<p>The groups not in the table are at factory values: accel/decel times 2–4 (PD016–PD021),
+DC braking (PD029–PD031), skip frequencies (PD056–PD059), timers and counters (PD060–PD066),
+PLC operation (PD080–PD117), protection levels (PD118–PD125), and the RS485 group
+(PD163–PD165) — speed control here is the 0–10 V analog input, not the communication port.</p>
+<h2 id="the-control-scheme-these-settings-serve">The control scheme these settings serve</h2>
 <p>Run/stop is the controller closing FOR to DCM; speed is 0–10 V on VI against ACM; the coolant
 pump contactor coil is switched by the drive's FA/FC relay with PD052 = 01. Terminal wiring is
 in wiring/cabinet-power-and-grounding.md.</p>

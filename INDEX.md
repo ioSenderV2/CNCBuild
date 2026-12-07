@@ -477,8 +477,7 @@ for those. Drawings are not here either; `docs/drawings/` is derived by its own 
 
 ## [commissioning/vfd-settings.md](commissioning/vfd-settings.md)
 
-- [The walk](commissioning/vfd-settings.md#the-walk)
-- [This machine's control scheme, for reference while programming](commissioning/vfd-settings.md#this-machines-control-scheme-for-reference-while-programming)
+- [The control scheme these settings serve](commissioning/vfd-settings.md#the-control-scheme-these-settings-serve)
 
 ## [wiring/breakout-box.md](wiring/breakout-box.md)
 
