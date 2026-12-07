@@ -49,7 +49,7 @@
 #>
 [CmdletBinding()]
 param(
-    [ValidateSet('build', 'record', 'pack', 'cutlist', 'dxf', 'paste', 'bench', 'all', 'both')]
+    [ValidateSet('build', 'record', 'pack', 'cutlist', 'dxf', 'paste', 'bench', 'vfd', 'all', 'both')]
     [string] $Doc = 'all',
     [switch] $KeepHtml = $true
 )
@@ -74,6 +74,9 @@ $docs = @(
     # The drive bench session - rendered by md2html.py --doc bench.
     [pscustomobject]@{ Key = 'bench';  Html = 'docs/bench-session.html'
                                        Pdf  = 'docs/bench-session.pdf' }
+    # The VFD settings sheet - rendered by md2html.py --doc vfd.
+    [pscustomobject]@{ Key = 'vfd';    Html = 'docs/vfd-settings.html'
+                                       Pdf  = 'docs/vfd-settings.pdf' }
     # The quote DXFs drawn back from their own bytes - what the shop receives.
     # TWO REQUESTS, QUOTED SEPARATELY, so two PDFs - one steel, one 6061. They
     # share the key so -Doc dxf still means both and the generator runs once.
@@ -162,6 +165,12 @@ if ($docs | Where-Object Key -eq 'bench') {
     Write-Host "Rendering the bench session sheet ..." -ForegroundColor Cyan
     & python (Join-Path $PSScriptRoot 'md2html.py') --doc bench
     if ($LASTEXITCODE -ne 0) { Write-Host "ERROR: md2html.py --doc bench failed" -ForegroundColor Red; exit 1 }
+}
+
+if ($docs | Where-Object Key -eq 'vfd') {
+    Write-Host "Rendering the VFD settings sheet ..." -ForegroundColor Cyan
+    & python (Join-Path $PSScriptRoot 'md2html.py') --doc vfd
+    if ($LASTEXITCODE -ne 0) { Write-Host "ERROR: md2html.py --doc vfd failed" -ForegroundColor Red; exit 1 }
 }
 
 # The pack's own two checks, so a stale tally or an untagged hole cannot reach the shop.

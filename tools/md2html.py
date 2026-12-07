@@ -242,6 +242,23 @@ DOCS = {
         "note": None,
         "css": "@page { size:letter portrait; margin:14mm 0 14mm; }",
     },
+    # THE VFD SETTINGS SHEET - same species as "bench": no cover, no contents, read standing
+    # at the MegaV's panel with a pencil. The two blank columns are for writing values in,
+    # which is what the extra column width and cell padding are for.
+    "vfd": {
+        "out": "docs/vfd-settings.html",
+        "dir": "commissioning",
+        "order": ["vfd-settings.md"],
+        "tab": "CNCBuild - VFD settings",
+        "h1": None,
+        "sub": None,
+        "front": False,
+        "sheets": False,
+        "note": None,
+        "css": "@page { size:letter portrait; margin:14mm 0 14mm; } "
+               "td:nth-child(4), td:nth-child(5) { min-width:30mm; } "
+               "td { padding-top:5px; padding-bottom:5px; }",
+    },
     # THE WIRING PROSE, because a .md file is unreadable anywhere but an editor. His, 2026-11-07.
     # It reads wiring/ rather than machine/, which is what "dir" is for - this was the first
     # document from a second source directory and the reason the hardcoded machine/ came out
