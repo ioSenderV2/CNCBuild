@@ -20,7 +20,7 @@
 | Pump | **80 W, Hmax 3.5 m, Qmax 3500 L/h** - his, 2026-11-05. Supplied with the kit. NOTE: **those two are the ends of the curve, not an operating point** - Qmax is at zero head and Hmax at zero flow, and the loop sits somewhere between them. OPEN: **what it actually delivers through Ø8 mm fittings and the run up the gantry** is a jug and a stopwatch at the return line once the loop is made up. The **head** is the half that is comfortable: 3.5 m against a spindle a little over a metre above a floor reservoir |
 | Clamps | **two 80 mm aluminium clamps**, one at each end of the spindle |
 | Clamp size | 120 mm × 55 mm × 100 mm |
-| Fixing | **4 × M8 × 80 mm socket head** per clamp, into the Z plate |
+| Fixing | **4 × M8 × 90 mm socket head** per clamp, into the Z plate |
 
 **Two clamps at either end is the right arrangement**, and it is what a round body is *for*: tilt
 resistance scales with the **spacing** between the clamps, so two spaced clamps beat a single flange,
@@ -50,7 +50,7 @@ SETTLED: **Measured off the Mega V 2026-10-03** - the same part - both **from th
 
 | | mm |
 |---|---|
-| Barrel end to the nose shoulder | **17** |
+| Barrel end to the nose shoulder | **15** |
 | Barrel end to the collet nut's outer end | **60** |
 
 **The 60 is what places the tool.** Everything above it is a stack from the X beam; everything below

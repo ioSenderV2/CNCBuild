@@ -1651,7 +1651,7 @@ narrower is the one direction with nothing to spare.
 | Mass | **5.2 kg** |
 | Clamps | **two 80 mm aluminium clamps**, 120 × 55 × 100 mm, one at each end of the barrel |
 | Clamp centres | **116 mm** — mid-height at ±58 mm from plate centre |
-| Fixing | **4 × M8 × 80 socket head** per clamp, into **tapped** holes in the Z plate |
+| Fixing | **4 × M8 × 90 socket head** per clamp, into **tapped** holes in the Z plate |
 | M8 rows | **17 and 42 mm from the nearer plate end** ← the drilling dimension |
 | Water | two **Ø8 mm** fittings, exiting radially at the rear |
 

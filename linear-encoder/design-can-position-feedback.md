@@ -815,8 +815,8 @@ Listed so they are not rediscovered. The first two gate a purchase.
    to come out of the side of the Z plate, and the scale has to go somewhere that survives the full Z
    travel. Still in scope, still unsolved mechanically. Its GPIOs and PCNT unit stay reserved (§14) so
    nothing has to be rearranged when it is.
-10. **Whether the spindle cable stays in the drag chain** (§14). Running as-is for now; the fallback route
-    is already chosen. Listed because the answer arrives as drifting counts, not as an obvious fault.
+10. ~~Whether the spindle cable stays in the drag chain?~~ **Answered: it is out — overhead in a mesh
+    sleeve with the water and air lines, never in the chain** (§14).
 
 ## 12. Phasing
 
@@ -886,24 +886,19 @@ The enormous timing margin is the thing to spend: filter aggressively, because n
 7. **Route away from motor phase and VFD cable** - separate bundle, separate drag-chain lane where
    possible, cross at 90°.
 
-### The spindle cable shares the drag chain - the one to watch
+### The spindle cable goes overhead - out of the chain
 
-Per §1.4 the two gantry-end cables run inside the extrusion and then through the drag chain, which today
-also carries **the spindle cable** and the stepper cables. A VFD spindle lead is the worst emitter on the
-machine - fast PWM edges into a long cable - and in the chain it runs *parallel* to the encoder cables
-for their whole length, which is the geometry that couples best.
+Per §1.4 the two gantry-end cables run inside the extrusion and then through the drag chain with the
+stepper cables. **The spindle cable is not in the chain**: it runs overhead in a mesh sleeve with the
+water and air lines - see
+[`../wiring/cabinet-power-and-grounding.md`](../wiring/cabinet-power-and-grounding.md) § "The spindle
+cable goes overhead". A VFD spindle lead is the worst emitter on the machine - fast PWM edges into a
+long cable - and the overhead route keeps it out of parallel with the encoder cables entirely. The
+steppers that share the chain matter much less - slower edges into a non-switching load - and the
+gantry portion is inside aluminium extrusion.
 
-Two things soften it: these signals are slow enough to filter hard, and the gantry portion is inside
-aluminium extrusion. The steppers matter much less - slower edges into a non-switching load.
-
-**The decision, so it is not re-derived while debugging:** run it as-is, but if anything looks wrong, the
-spindle cable is the **first** thing to move, not the last. The route is already identified - overhead
-with the coolant and air lines, out of the chain entirely. What makes this worth writing down is the
-failure signature: not "it does not work", but counts drifting over hours, which reads exactly like lost
-steps and sends you looking at the mechanics.
-
-Regardless of chain sharing: the spindle cable must be shielded with **its shield landed at the VFD
-end**, and the encoder cables should use a different channel of the extrusion from anything switching.
+The spindle cable is shielded with **its shield landed at the VFD end**, and the encoder cables should
+use a different channel of the extrusion from anything switching.
 
 **If count drift ever appears**, escalate to RS422: AM26C31 driver at the sensor, AM26C32 receiver at
 the ESP32. That is what industrial encoders do and it makes 2.4 m trivially safe. Held in reserve rather

@@ -291,7 +291,7 @@ for those. Drawings are not here either; `docs/drawings/` is derived by its own 
 - [14. Encoder wiring - AS5311 to ESP32-S3](linear-encoder/design-can-position-feedback.md#14-encoder-wiring---as5311-to-esp32-s3)
   - [Bandwidth is a non-issue; noise is the whole problem](linear-encoder/design-can-position-feedback.md#bandwidth-is-a-non-issue-noise-is-the-whole-problem)
   - [The build](linear-encoder/design-can-position-feedback.md#the-build)
-  - [The spindle cable shares the drag chain - the one to watch](linear-encoder/design-can-position-feedback.md#the-spindle-cable-shares-the-drag-chain---the-one-to-watch)
+  - [The spindle cable goes overhead - out of the chain](linear-encoder/design-can-position-feedback.md#the-spindle-cable-goes-overhead---out-of-the-chain)
   - [Pin budget - it fits exactly](linear-encoder/design-can-position-feedback.md#pin-budget---it-fits-exactly)
   - [CAT5, one cable per sensor - and the pair count is what decides it](linear-encoder/design-can-position-feedback.md#cat5-one-cable-per-sensor---and-the-pair-count-is-what-decides-it)
   - [Choosing the actual cable](linear-encoder/design-can-position-feedback.md#choosing-the-actual-cable)
@@ -418,6 +418,9 @@ for those. Drawings are not here either; `docs/drawings/` is derived by its own 
 - [2026-11-28 - the 110 V side and the 12 V path](commissioning/panel-power-up.md#2026-11-28---the-110-v-side-and-the-12-v-path)
 - [2026-11-28 - the 220 V side, first branches](commissioning/panel-power-up.md#2026-11-28---the-220-v-side-first-branches)
 - [2026-11-28 - the controller is flashed and on the wire](commissioning/panel-power-up.md#2026-11-28---the-controller-is-flashed-and-on-the-wire)
+- [2026-11-28 - first motion](commissioning/panel-power-up.md#2026-11-28---first-motion)
+- [2026-11-29 - the panel goes into the machine](commissioning/panel-power-up.md#2026-11-29---the-panel-goes-into-the-machine)
+- [2026-11-30 - first look over USB, board in the machine](commissioning/panel-power-up.md#2026-11-30---first-look-over-usb-board-in-the-machine)
 - [Still to run, in order](commissioning/panel-power-up.md#still-to-run-in-order)
 
 ## [commissioning/README.md](commissioning/README.md)
@@ -471,6 +474,11 @@ for those. Drawings are not here either; `docs/drawings/` is derived by its own 
 - [The tee track bed's end fixing, as it will actually be built](commissioning/torsion-box-as-built.md#the-tee-track-beds-end-fixing-as-it-will-actually-be-built)
   - [The span between the Y bearing block faces, measured with the bar in](commissioning/torsion-box-as-built.md#the-span-between-the-y-bearing-block-faces-measured-with-the-bar-in)
 - [Check the rear plate's overhang before the side laminations go on](commissioning/torsion-box-as-built.md#check-the-rear-plates-overhang-before-the-side-laminations-go-on)
+
+## [commissioning/vfd-settings.md](commissioning/vfd-settings.md)
+
+- [The walk](commissioning/vfd-settings.md#the-walk)
+- [This machine's control scheme, for reference while programming](commissioning/vfd-settings.md#this-machines-control-scheme-for-reference-while-programming)
 
 ## [wiring/breakout-box.md](wiring/breakout-box.md)
 
@@ -541,6 +549,14 @@ for those. Drawings are not here either; `docs/drawings/` is derived by its own 
 - [The connector fails safe again once the NC sensors go in](wiring/db37-axis-interconnect.md#the-connector-fails-safe-again-once-the-nc-sensors-go-in)
 - [Open items](wiring/db37-axis-interconnect.md#open-items)
 
+## [wiring/dm26-toolsetter.md](wiring/dm26-toolsetter.md)
+
+- [The device, off the sheet](wiring/dm26-toolsetter.md#the-device-off-the-sheet)
+- [The six wires and where they land](wiring/dm26-toolsetter.md#the-six-wires-and-where-they-land)
+- [Where DR lands at the RP23 - the Door terminal is motor fault in this build](wiring/dm26-toolsetter.md#where-dr-lands-at-the-rp23---the-door-terminal-is-motor-fault-in-this-build)
+- [Rev C formalizes all of this - designed in 2026-12-01, not ordered](wiring/dm26-toolsetter.md#rev-c-formalizes-all-of-this---designed-in-2026-12-01-not-ordered)
+- [Over-travel into the e-stop loop](wiring/dm26-toolsetter.md#over-travel-into-the-e-stop-loop)
+
 ## [wiring/hbt57112c-drives.md](wiring/hbt57112c-drives.md)
 
 - [The part - from the committed manual](wiring/hbt57112c-drives.md#the-part---from-the-committed-manual)
@@ -576,7 +592,7 @@ for those. Drawings are not here either; `docs/drawings/` is derived by its own 
 ## [wiring/kicad/interface-board/README.md](wiring/kicad/interface-board/README.md)
 
 - [What is on it](wiring/kicad/interface-board/README.md#what-is-on-it)
-- [Status: verified against KiCad 10.0.8, Rev C, 2026-11-26](wiring/kicad/interface-board/README.md#status-verified-against-kicad-1008-rev-c-2026-11-26)
+- [Status: verified against KiCad 10.0.8, Rev C + toolsetter-6p, 2026-12-01](wiring/kicad/interface-board/README.md#status-verified-against-kicad-1008-rev-c-toolsetter-6p-2026-12-01)
 - [Open items](wiring/kicad/interface-board/README.md#open-items)
 - [Rev C - change list, opened 2026-11-25; IN COPPER 2026-11-26](wiring/kicad/interface-board/README.md#rev-c---change-list-opened-2026-11-25-in-copper-2026-11-26)
 - [Rev B - designed on this branch, 2026-11-09; 36 V stripped 2026-11-14](wiring/kicad/interface-board/README.md#rev-b---designed-on-this-branch-2026-11-09-36-v-stripped-2026-11-14)

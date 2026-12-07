@@ -97,13 +97,11 @@ input to the end plate design, not as an open question.
 ## Cable routing
 
 The two gantry-end encoder cables run **inside the extrusion**, then through the **drag chain** -
-which also carries **the spindle cable** and the stepper cables.
-
-**The spindle cable is the first thing to move if anything looks wrong.** A VFD lead is the worst
-emitter on the machine and in the chain it runs parallel to the encoder cables for their whole
-length. The route is already chosen: overhead, with the coolant and air lines. This is written down
-because the failure signature is counts drifting over hours, which reads exactly like lost steps and
-sends you to the mechanics instead of the cable.
+which also carries the stepper cables. **The spindle cable is not in the chain**: it goes overhead
+in a mesh sleeve with the water and air lines - see
+[`../wiring/cabinet-power-and-grounding.md`](../wiring/cabinet-power-and-grounding.md) § "The
+spindle cable goes overhead". A VFD lead is the worst emitter on the machine, and the overhead
+route keeps it away from every signal cable in the chain.
 
 Drag chain brackets bolt **through the back joining plate** into T-nuts in the outer slots - see
 [`gantry-beam-joint.md`](gantry-beam-joint.md).
