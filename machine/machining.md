@@ -7,12 +7,16 @@
 ---
 
 SETTLED: **There is no mill trip - his, 2026-11-28.** Every remaining accurate hole is drilled at
-home on the **mag drill**. The **Z plate** and the **X carriage plate** are back from the waterjet
-with rough holes to drill out, counterbore and tap; the **Z stop block** and the **two X gantry
-shelf supports** are still to be machined.
+home on the **mag drill**. **The Z plate is machined** - drilled, counterbored at 6.2 under the
+bigger bit, done 2026-12-07. The **X carriage plate** is in hand and being finished: holes to
+open to 5.2 and counterbore (X1-X16), 4.2 and tap M5 (the 24), and counterbores on XD1/XD4. The
+**Z stop block** and the **two X gantry shelf supports** are still to be machined.
 
-🔴 **THE X CARRIAGE PLATE CAME BACK AS THE RETIRED REVISION - found 2026-12-04, tape on the
-part.** The plate measures **154 across: the 2026-10-26 drawing (407 x 154, rail rows 20/134,
+SETTLED: ~~**THE X CARRIAGE PLATE CAME BACK AS THE RETIRED REVISION - found 2026-12-04, tape on
+the part.**~~ **The shop recut it - the replacement arrived 2026-12-07, one-day turnaround.** It
+came back spot-piloted throughout with only the four doubler holes (XD1-XD4) drilled through;
+everything else finishes at home per Sheet 3a. What follows stands as the record of the
+miscut: the delivered plate measured **154 across: the 2026-10-26 drawing (407 x 154, rail rows 20/134,
 holes drawn at finished 4.2/5.2)**, not the 430 x 170 that was ordered. The order email
 (W054286, 2026-11-02) attached the CORRECT new DXF - byte-identical to the repo's - and the
 shop's own work order receipt reads 16.929 x 6.693 in, which IS 430 x 170; the part matches

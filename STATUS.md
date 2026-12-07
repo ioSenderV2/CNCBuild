@@ -131,7 +131,7 @@ the interface, not this file.
 
 ## [machine/machining.md](machine/machining.md)  (1)
 
-- FLAG: [L52](machine/machining.md#machining-finished-at-home-on-the-mag-drill) — *Machining: finished at home, on the mag drill*<br>The 2026-10-02 rework put three more parts on this trip. The list had been shrinking; it is not any more:
+- FLAG: [L56](machine/machining.md#machining-finished-at-home-on-the-mag-drill) — *Machining: finished at home, on the mag drill*<br>The 2026-10-02 rework put three more parts on this trip. The list had been shrinking; it is not any more:
 
 ## [machine/open-items.md](machine/open-items.md)  (19)
 
