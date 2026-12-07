@@ -760,6 +760,18 @@ provenance = "nominal"
 note = "1/2in 6061. CALIPER IT - same reason as T_Z_PLATE: the end plate's half-inch stock came in at 12.19."
 
 [[dim]]
+sym = "XC_CBORE_DEPTH"
+value = 7.91
+provenance = "measured"
+note = "The X carriage plate's sixteen block-hole counterbores, measured after cutting. Leaves XC_BLOCK_BOLT_GRIP of web under an M5 socket head."
+source = "his, 2026-12-07, at the drill"
+
+[[dim]]
+sym = "XC_BLOCK_BOLT_GRIP"
+expr = "T_X_CARRIAGE_PLATE - XC_CBORE_DEPTH"
+note = "4.79 - the web under the counterbored head, which is the grip for the M5 x 12 into the X bearing blocks. The bolt reaches 12 less this past the back face: 7.21, inside the 7.81 the end plates' flange bolts prove on the same blocks with 0.89 of spare. If the plate micrometers 12.19 the reach is 7.7 - still short of the hole floor."
+
+[[dim]]
 sym = "GANTRY_ARM"
 expr = "SPINDLE_OFFSET + RAIL_STACK + T_X_CARRIAGE_PLATE + 35"
 note = "X beam NEUTRAL AXIS to the spindle centreline - the arm for gantry bending. The 35 is the beam face to neutral axis, recorded in the prose as approximate."

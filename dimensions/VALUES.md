@@ -136,6 +136,8 @@ Registry updated: **2026-10-04**
 | **CLAMP_BORE_OFFSET** | 50 mm | vendor |  | Clamp mounting face to the 80 bore centre - half of the clamp's 100 |
 | **SPINDLE_OFFSET** | 108.78 mm | derived | RAIL_STACK + SPACER_T + T_Z_PLATE + CLAMP_BORE_OFFSET | X carriage plate face to the spindle centreline. Was recorded as 109 before the skim. |
 | **T_X_CARRIAGE_PLATE** OPEN: | 12.7 mm | nominal |  | 1/2in 6061. CALIPER IT - same reason as T_Z_PLATE: the end plate's half-inch stock came in at 12.19. |
+| **XC_CBORE_DEPTH** | 7.91 mm | measured |  | The X carriage plate's sixteen block-hole counterbores, measured after cutting. Leaves XC_BLOCK_BOLT_GRIP of web under an M5 socket head. |
+| **XC_BLOCK_BOLT_GRIP** | 4.79 mm | derived | T_X_CARRIAGE_PLATE - XC_CBORE_DEPTH | 4.79 - the web under the counterbored head, which is the grip for the M5 x 12 into the X bearing blocks. The bolt reaches 12 less this past the back face: 7.21, inside the 7.81 the end plates' flange bolts prove on the same blocks with 0.89 of spare. If the plate micrometers 12.19 the reach is 7.7 - still short of the hole floor. |
 | **GANTRY_ARM** | 186.48 mm | derived | SPINDLE_OFFSET + RAIL_STACK + T_X_CARRIAGE_PLATE + 35 | X beam NEUTRAL AXIS to the spindle centreline - the arm for gantry bending. The 35 is the beam face to neutral axis, recorded in the prose as approximate. |
 | **SPINDLE_D** | 80 mm | vendor |  |  |
 | **SPINDLE_BODY_L** | 213 mm | alias | SPINDLE_BARREL_L | CLOSED 2026-10-03: he confirmed 213 is correct, so this is now just another name for SPINDLE_BARREL_L and carries no independent value. THE 199 IS RETIRED - it had been the prose's nose-flange-to-rear figure, it reconciled with nothing, and it sat OPEN for weeks while CLAMP_PAIR_SPAN hedged against both readings. If 199 appears anywhere it is stale. |
@@ -752,7 +754,7 @@ numbers in one session on 2026-10-02.
 - **T_SOLE_BRACKET** (nominal) = 6.35 mm - feeds 2: SOLE_ROOT_ENGAGE, Y_NUT_BOLT_ENGAGE
 - **FIN_KERF** (nominal) = 2 mm - nothing depends on it
 - **T_Z_PLATE** (nominal) = 12.7 mm - feeds 4: GANTRY_ARM, SPINDLE_OFFSET, Z_CBORE_DEPTH, Z_NUT_CBORE_DEPTH
-- **T_X_CARRIAGE_PLATE** (nominal) = 12.7 mm - feeds 1: GANTRY_ARM
+- **T_X_CARRIAGE_PLATE** (nominal) = 12.7 mm - feeds 2: GANTRY_ARM, XC_BLOCK_BOLT_GRIP
 - **M5_SOCKET_HEAD_D** (nominal) = 8.5 mm - feeds 3: XD_HEAD_OVERLAP, XEP_HEAD_FLOAT, Z_HEAD_FLOAT
 - **M8_HEAD_D** (nominal) = 13 mm - nothing depends on it
 - **M8_HEAD_H** (nominal) = 8 mm - nothing depends on it

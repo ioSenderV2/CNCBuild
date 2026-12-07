@@ -271,6 +271,20 @@ source = "his - eight cap screws per plate alongside the eight flange"
 note = "COUNTERBORED, and these are the LOCATED pair: the plate sits on this group's round holes while the far group floats, which is the standard answer for two parts whose separation is not controlled. OPEN: THE LENGTH IS CARRIED AT 20 TO MATCH THE FLANGE HALF AND IS NOT CONFIRMED. A counterbored head SINKS, so the bolt reaches further into the block than BLOCK_BOLT_REACH's 7.81 by the counterbore's depth - and the block's hole is only BLOCK_HOLE_DEPTH deep. Measure the counterbore and check it before trusting this figure: a bolt that bottoms in a blind hole reads tight while the joint stays loose."
 
 [[joint]]
+id = "x-carriage-to-xblocks"
+what = "X carriage plate to the four X bearing blocks - X1-X16"
+size = 5
+count = 16
+per = "4 per block, four blocks"
+length = 12
+groups = [["X carriage plate", 16]]
+head = "socket, counterbored"
+into = "tapped"
+grip = ["XC_BLOCK_BOLT_GRIP"]
+source = "his, 2026-12-07, counterbores measured at 7.91 deep"
+note = "Reach past the plate's back face is 12 less the web under the head (12.7 - 7.91), so 7.2 - inside the 7.81 the flange bolts prove on the same blocks with 0.89 of spare, and an M5 x 16 bottoms. If the plate micrometers 12.19 like the end plate stock did, the reach is 7.7 - still short of the hole floor."
+
+[[joint]]
 id = "shelf-bar-horizontal"
 what = "Shelf bar horizontally into the X end plate"
 size = 8

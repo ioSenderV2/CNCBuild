@@ -123,6 +123,8 @@ T_Z_PLATE,mm,12.7,"[nominal] 1/2in 6061. CALIPER IT - the X end plate's half-inc
 CLAMP_BORE_OFFSET,mm,50,[vendor] Clamp mounting face to the 80 bore centre - half of the clamp's 100
 SPINDLE_OFFSET,mm,108.78,[derived] X carriage plate face to the spindle centreline. Was recorded as 109 before the skim.
 T_X_CARRIAGE_PLATE,mm,12.7,[nominal] 1/2in 6061. CALIPER IT - same reason as T_Z_PLATE: the end plate's half-inch stock came in at 12.19.
+XC_CBORE_DEPTH,mm,7.91,"[measured] The X carriage plate's sixteen block-hole counterbores, measured after cutting. Leaves XC_BLOCK_BOLT_GRIP of web under an M5 socket head."
+XC_BLOCK_BOLT_GRIP,mm,4.79,"[derived] 4.79 - the web under the counterbored head, which is the grip for the M5 x 12 into the X bearing blocks. The bolt reaches 12 less this past the back face: 7.21, inside the 7.81 the end plates' flange bolts prove on the same blocks with 0.89"
 GANTRY_ARM,mm,186.48,"[derived] X beam NEUTRAL AXIS to the spindle centreline - the arm for gantry bending. The 35 is the beam face to neutral axis, recorded in the prose as approximate."
 SPINDLE_D,mm,80,[vendor]
 SPINDLE_BODY_L,mm,213,"[alias] CLOSED 2026-10-03: he confirmed 213 is correct, so this is now just another name for SPINDLE_BARREL_L and carries no independent value. THE 199 IS RETIRED - it had been the prose's nose-flange-to-rear figure, it reconciled with nothing, and i"

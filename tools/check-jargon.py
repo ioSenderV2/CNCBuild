@@ -36,8 +36,12 @@ ROOT = Path(__file__).resolve().parent.parent
 # (pattern, what to write instead). Each pattern is tried per line.
 # "N off" as a quantity: "three off," / "2 off)" - but NOT the preposition
 # ("2 off the 1225", "55 off the beam"), which a following article betrays.
+# NOT a $-setting either ("$22/$21/$20 off" is grbl settings disabled), which
+# the $ before the number betrays - and NOT a switch state ("SW1-4 OFF/ON"),
+# which the slash or dash right after OFF betrays.
 QTY_OFF = re.compile(
-    r"(?<![\d.])\b(one|two|three|four|five|six|seven|eight|nine|ten|\d+)\s+off\b"
+    r"(?<![\d.$])\b(one|two|three|four|five|six|seven|eight|nine|ten|\d+)\s+off\b"
+    r"(?![/\-])"
     r"(?!\s+(the|each|its|his|a|an|one|every|either|both|that|this|those|these|it|"
     r"centre|center|and)\b)",
     re.IGNORECASE,
