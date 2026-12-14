@@ -12,6 +12,19 @@ bigger bit, done 2026-12-07. The **X carriage plate** is in hand and being finis
 open to 5.2 and counterbore (X1-X16), 4.2 and tap M5 (the 24), and counterbores on XD1/XD4. The
 **Z stop block** and the **two X gantry shelf supports** are still to be machined.
 
+**THE NUT DOUBLER WAS REMADE - Sheet 2d's face-hole positions missed the as-built nut by
+roughly the registry's open 8.** Bolted to the drawn XD1-XD4 the doubler sat 10 above the upper
+blocks where the sheet says 3, and flat against the plate the drawn holes showed raw aluminium.
+The method that worked, and the instruction for any repeat: build the doubler-and-sole-plate
+stack first (end-face row 4.2 tapped M5, 14 deep max, spotted through the sole plate's own
+holes), let the ball nut place it - the sole plate sits tipped about a degree, which is free
+nut rotation, not an error - then spot the four face holes through the plate's o6 and drill
+4.2 / tap M5 at the spots. As built it carries a 0.5 shim between doubler and plate, full
+footprint, with the four holes through it. OPEN: **two measurements still owed off the
+machine**: the ball nut housing's height across its mounting face (settles NUT_AXIS_TO_FACE's
+open 8 in the registry), and the old-to-new face-hole offset with direction. Sheets 2d and 3a
+still carry the drawn positions until those land.
+
 SETTLED: ~~**THE X CARRIAGE PLATE CAME BACK AS THE RETIRED REVISION - found 2026-12-04, tape on
 the part.**~~ **The shop recut it - the replacement arrived 2026-12-07, one-day turnaround.** It
 came back spot-piloted throughout with only the four doubler holes (XD1-XD4) drilled through;
