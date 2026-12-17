@@ -100,6 +100,12 @@ KEEP_LITERAL = {
     "machine/tramming.md:0.5": "M8 in a 9 mm clearance hole gives 0.5 of "
                                "radial float - its own arithmetic, named on "
                                "the line, and nothing to do with the Z plate",
+    "machine/assembly.md:52": "the ball nut housing's mounting face is 40 x 52 "
+                              "- NUT_FACE_X's own 52, not the nut ROW that "
+                              "moved with the plate stretch",
+    "machine/spindle-and-mount.md:52": "the vendor drawing's collet-nut-to-"
+                                       "nose-flange segment is 52 - a spindle "
+                                       "length, nothing to do with the nut row",
     "machine/assembly.md:20": "RAIL_W again - '20 of rail' is the rail's own "
                               "section in a stack-up. An HGR20 is 20 wide and "
                               "Z_RAIL_INSET was 20 until the pitch was chosen, "
