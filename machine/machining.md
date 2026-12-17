@@ -10,7 +10,13 @@ SETTLED: **There is no mill trip - his, 2026-11-28.** Every remaining accurate h
 home on the **mag drill**. **The Z plate is machined** - drilled, counterbored at 6.2 under the
 bigger bit, done 2026-12-07. The **X carriage plate** is in hand and being finished: holes to
 open to 5.2 and counterbore (X1-X16), 4.2 and tap M5 (the 24), and counterbores on XD1/XD4. The
-**Z stop block** and the **two X gantry shelf supports** are still to be machined.
+**Z stop block** and the **two X gantry shelf supports** are still to be machined. **The STRETCHED
+Z plate joined the list 2026-12-16** - 216 x 170 x 1/2" per the regenerated Sheet 4, waterjet
+outline and rough holes like the last one, then the same open-to-6.35, two-depth counterbores and
+M8 taps at home; the installed 180 plate comes off at the swap and its blocks, spacers, nut and
+clamps transfer bolt for bolt. Why: the spindle's oversize rear collar parks the collet 50 above
+the vacuum table at full down, and the stretch puts it 10 over - the registry's Z_SPINDLE_DROP
+carries the chain.
 
 **THE NUT DOUBLER WAS REMADE - Sheet 2d's face-hole positions missed the as-built nut by
 roughly the registry's open 8.** Bolted to the drawn XD1-XD4 the doubler sat 10 above the upper

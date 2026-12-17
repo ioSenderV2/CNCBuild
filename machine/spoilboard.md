@@ -62,24 +62,27 @@ plate at 16 rather than 20 there is 4 mm more to find. The MDF above is what mak
 build-time choice rather than a dimension: aim the **surface at 67.5**, which is what the Z envelope
 below is worked against.
 
-| The stack as built on this machine | mm |
+| The stack as built on this machine - his, measured on the real board 2026-12-16 | mm |
 |---|---|
-| Four tee track plates, bedded directly on the box's top skin | 16 |
-| **Ultra lite MDF, two sheets of 25, the upper one sacrificial** | **50** |
-| **A fresh surface above the box's top skin** | **66** |
+| 1/2" T-slot plate, bedded directly on the box's top skin | 12.7 |
+| Two 1" MDF sheets | 50.8 |
+| 3/4" vacuum table on top | 19 |
+| **Measured total - the WORK SURFACE above the top skin** | **87** |
 
-FLAG: **Two sheets of 25 mm ultra lite MDF - his, 2026-10-11, and it replaces the 3/8" sheet plus two
-19s this table carried before.** Ultra lite is about a third lighter than ordinary board and the
-stack covers a square metre, which is the reason for it: that weight sits on top of everything the
-posts carry. `MDF_LAYER_T`, `MDF_LAYERS` and `SPOIL_SURFACE` are in the registry and the 3D model
-draws both sheets.
+NOTE: The nominal layer sum is 82.5 against the measured 87 - the same looseness the Mega V table
+above carries, and the measurement is the figure to use, for the same reason.
 
-OPEN: **The surface is 66, and the Z envelope below is worked on 67.5 - so every figure in it that is
-measured from the surface is 1.5 too high, and every spare 1.5 too generous.** It is the safe
-direction for the swept clearances and the costly one for reach, and reach has 20.8 mm to give: the
-tool tip floor is 45.2 and the interference check measures the tool biting 20.80 into the sacrificial
-sheet at the bottom of travel. NOTE: **It only ever goes down from 66** - the top sheet is sacrificial
-and the machine skims it, so there is no shimming to do and nothing to aim at.
+FLAG: **This table supersedes the two-sheet ultra lite plan it carried before** (tee tracks at 16
+plus 2 x 25 MDF, surface at 66). `MDF_LAYER_T`, `MDF_LAYERS` and `SPOIL_SURFACE` in the registry
+still describe that older stack and the 3D model still draws it - the model has no vacuum table.
+
+🔴 **THE Z ENVELOPE BELOW IS WORKED ON A 67.5 SURFACE AND THE 180 Z PLATE - both superseded.** The
+measured anchors now are: on the installed 180 plate the **collet nut face sat 50 above the 87
+surface at the hard bottom** - the spindle bottoms on its oversize rear collar and cannot slide
+lower, see [`spindle-and-mount.md`](spindle-and-mount.md) - and the **stretched 216 plate drops the
+spindle 40**, putting the collet about **10 over the vacuum table** at the hard bottom. Every
+figure below that is measured from the surface or quotes the 45.2 tool tip floor predates both
+measurements; re-derive from the registry's Z_SPINDLE_DROP chain before leaning on one.
 
 **Surface the MDF, never the aluminium.** Bedded on the box the remaining problem is flatness and
 tram, not stiffness, and a sacrificial layer the machine can skim solves both. Tee nuts in the
