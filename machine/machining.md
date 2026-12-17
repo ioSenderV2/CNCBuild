@@ -16,7 +16,10 @@ outline and rough holes like the last one, then the same open-to-6.35, two-depth
 M8 taps at home; the installed 180 plate comes off at the swap and its blocks, spacers, nut and
 clamps transfer bolt for bolt. Why: the spindle's oversize rear collar parks the collet 50 above
 the vacuum table at full down, and the stretch puts it 10 over - the registry's Z_SPINDLE_DROP
-carries the chain.
+carries the chain. **Until it arrives, the installed 180 plate carries the workaround**: the top
+clamp drops 35 onto four new M8 taps, collet to ~15 over the table -
+[`../commissioning/z-clamp-workaround.md`](../commissioning/z-clamp-workaround.md) is the
+drilling sheet (make-pdf -Doc zclamp prints it).
 
 **THE NUT DOUBLER WAS REMADE - Sheet 2d's face-hole positions missed the as-built nut by
 roughly the registry's open 8.** Bolted to the drawn XD1-XD4 the doubler sat 10 above the upper

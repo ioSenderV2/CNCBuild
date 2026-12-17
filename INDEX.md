@@ -479,6 +479,13 @@ for those. Drawings are not here either; `docs/drawings/` is derived by its own 
 
 - [The control scheme these settings serve](commissioning/vfd-settings.md#the-control-scheme-these-settings-serve)
 
+## [commissioning/z-clamp-workaround.md](commissioning/z-clamp-workaround.md)
+
+- [Take it apart](commissioning/z-clamp-workaround.md#take-it-apart)
+- [Drill and tap - four holes](commissioning/z-clamp-workaround.md#drill-and-tap---four-holes)
+- [Put it back](commissioning/z-clamp-workaround.md#put-it-back)
+- [Before cutting anything](commissioning/z-clamp-workaround.md#before-cutting-anything)
+
 ## [wiring/breakout-box.md](wiring/breakout-box.md)
 
 - [What is in it](wiring/breakout-box.md#what-is-in-it)
