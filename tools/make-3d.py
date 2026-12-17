@@ -2668,16 +2668,19 @@ def main() -> int:
     #   X   either way: the Z PLATE's edge, 5 from the inside face of the X end
     #       plate at that end. The Z plate and not the carriage plate because it
     #       is the wider of the two, Z_PLATE_W against XEP_W.
-    #   Z   down: the nut's lower end, 5 above BF12's upper face
-    #       up: the nut's upper end, 5 below the stop block's lower face - the
-    #       face the nut would land on if it ever got there.
+    #   Z   down: the nut's lower end ON BF12's upper face - the machine's own
+    #       hard bottom, no standoff, so the slider's bottom is where the real
+    #       one is. Up: the nut's upper end ON the stop block's lower face,
+    #       the other hard stop. His call: Z rides to the physical stops;
+    #       X and Y keep their 5 mm standoffs, which are clearances to parts
+    #       that are not stops.
     jog = {
         "Y": [round(v["T_REAR_PLATE"] + 5 - xep_back, 2),
               round((y1 - 5) - zp_front, 2), ""],
         "X": [round((xb_x0 + 5) - (zp_cx - v["Z_PLATE_W"] / 2), 2),
               round((xb_x1 - 5) - (zp_cx + v["Z_PLATE_W"] / 2), 2), ""],
-        "Z": [round((bf12_z + v["T_BF12_BLOCK"] + 5) - (z_nut_mid - v["NUT_OAL"] / 2), 2),
-              round((zs_bot - 5) - (z_nut_mid + v["NUT_OAL"] / 2), 2), ""],
+        "Z": [round((bf12_z + v["T_BF12_BLOCK"]) - (z_nut_mid - v["NUT_OAL"] / 2), 2),
+              round(zs_bot - (z_nut_mid + v["NUT_OAL"] / 2), 2), ""],
     }
 
     # WHERE HOME IS: the back left corner, top of travel - his, 2026-10-10, and
