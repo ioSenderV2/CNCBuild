@@ -1355,10 +1355,25 @@ def main() -> int:
         box("MDF sacrificial sheet" if top else "MDF sheet", "spoil", 0xC2A878,
             mdf_x0, mdf_y0, z0, mdf_x1, bed_y1, z0 + mdf_t,
             d=f"{mdf_t:g} ultra lite MDF" + (
-               f" - the sacrificial sheet, surfaced in place. A fresh surface is "
-               f"{v['SPOIL_SURFACE']:g} above the box's top skin and the tool tip "
-               f"floor is 45.2, so the machine can skim it"
+               f" - the sacrificial sheet, surfaced in place; a fresh surface is "
+               f"{v['SPOIL_SURFACE']:g} above the box's top skin as drawn. The "
+               f"as-built stack measured 87 - machine/spoilboard.md carries it"
                if top else " - the lower sheet, held down by tee nuts in the track"))
+
+    # ---- the vacuum table on top -----------------------------------------
+    # 24in square, 3/4 thick, on top of the stack - the work surface when it
+    # is fitted. CENTRED ON THE MDF FOOTPRINT AS DRAWN: where it actually sits
+    # on the bed is a setup choice, so the model just shows that it is there
+    # and how much of the bed it covers.
+    vt_cx = (mdf_x0 + mdf_x1) / 2
+    vt_cy = (mdf_y0 + bed_y1) / 2
+    vt_h = v["VAC_TABLE_W"] / 2
+    box("Vacuum table", "spoil", 0x4A6FA5,
+        vt_cx - vt_h, vt_cy - vt_h, v["SPOIL_SURFACE"],
+        vt_cx + vt_h, vt_cy + vt_h, v["SPOIL_SURFACE"] + v["VAC_TABLE_T"],
+        d=f"{v['VAC_TABLE_W']:g} square x {v['VAC_TABLE_T']:g} - the work "
+          "surface when fitted, drawn centred on the MDF; its real position "
+          "on the bed is a setup choice")
 
     # ---- the four T-bolts that hold the MDF down -------------------------
     # HIS SCHEME, 2026-10-11: drill 8 through both sheets at the four corners,
@@ -1847,19 +1862,39 @@ def main() -> int:
     block_mid = (rail_top + cp_bot + 7.0) / 2            # mid travel, as above
     zp_back = cp_front + v["RAIL_STACK"] + v["SPACER_T"]
     zp_cx = (cp_x0 + cp_x1) / 2
+    # THE STRETCHED PLATE IS BOTTOM-HEAVY: the block group centre sits
+    # (Z_PLATE_L + Z_PLATE_STRETCH)/2 above the plate's bottom edge - all the
+    # stretch hangs below the blocks, carrying the clamps and spindle lower.
+    zp_bot = block_mid - (v["Z_PLATE_L"] + v["Z_PLATE_STRETCH"]) / 2
     box("Z plate", "z", 0xD98E04,
-        zp_cx - v["Z_PLATE_W"] / 2, zp_back, block_mid - v["Z_PLATE_L"] / 2,
+        zp_cx - v["Z_PLATE_W"] / 2, zp_back, zp_bot,
         zp_cx + v["Z_PLATE_W"] / 2, zp_back + v["T_Z_PLATE"],
-        block_mid + v["Z_PLATE_L"] / 2)
+        zp_bot + v["Z_PLATE_L"])
 
     # The spindle axis is CLAMP_BORE_OFFSET off the Z plate's FRONT face - that
     # term is what makes SPINDLE_OFFSET add up from the carriage plate.
     zp_front = zp_back + v["T_Z_PLATE"]
     sp_axis = zp_front + v["CLAMP_BORE_OFFSET"]
     r = v["SPINDLE_D"] / 2
-    bar_bot = block_mid - v["SPINDLE_BARREL_L"] / 2
+    # THE CLAMPS ARE BOTTOM-ANCHORED, NOT CENTRED: Sheet 4's upper tap rows
+    # (135.5/160.5 up the plate) do not move with the stretch, so the upper
+    # clamp's centre is 148 above the plate bottom and the lower hangs
+    # CLAMP_CENTRES below it.
+    clamp_hi_c = zp_bot + 148.0
+    clamp_lo_c = clamp_hi_c - v["CLAMP_CENTRES"]
+    # THE COLLAR SETS THE SPINDLE'S HEIGHT - the rear SPINDLE_REAR_COLLAR_L of
+    # the barrel is about a millimetre oversize and will not enter the clamp
+    # bore, so the spindle bottoms with the collar resting on the upper
+    # clamp's top face. Measured on the machine; see spindle-and-mount.md.
+    bar_top = clamp_hi_c + v["CLAMP_AXIAL"] / 2 + v["SPINDLE_REAR_COLLAR_L"]
+    bar_bot = bar_top - v["SPINDLE_BARREL_L"]
+    cyl("Spindle collar", "z", 0x7E868D, zp_cx, sp_axis,
+        bar_top - v["SPINDLE_REAR_COLLAR_L"], bar_top, r + 0.5,
+        d="the rear " + str(v["SPINDLE_REAR_COLLAR_L"]) + " of the barrel, "
+          "~1 oversize - it cannot enter the clamp bore, so it rests on the "
+          "upper clamp and is what sets the spindle's height")
     cyl("Spindle barrel", "z", 0x9AA3AB, zp_cx, sp_axis,
-        bar_bot, bar_bot + v["SPINDLE_BARREL_L"], r)
+        bar_bot, bar_top - v["SPINDLE_REAR_COLLAR_L"], r)
     # The nose: a SPINDLE_NOSE_D boss stepping out of the barrel as far as the
     # shoulder, then the shaft the collet nut screws onto. Neither was drawn and
     # the view showed the barrel ending in air above the nut. The nut OVERLAPS
@@ -1883,7 +1918,7 @@ def main() -> int:
         v["TOOL_D"] / 2, seg=16,
         d="a stand-in cutter, 1/4in by 2in of stickout - NOT a machine dimension")
 
-    # Two clamps, CLAMP_CENTRES apart about the Z plate's mid-height. Each is a
+    # Two clamps, CLAMP_CENTRES apart, bottom-anchored as above. Each is a
     # STEPPED SECTION, not a block - his, 2026-10-10: a middle that stands
     # CLAMP_MID_OUT off the plate with a CLAMP_TOP_W face on top and a fall away
     # each side, and a shoulder either side standing CLAMP_SHOULDER_OUT, which
@@ -1932,7 +1967,7 @@ def main() -> int:
         + [[_slit_x(g0), g0], [zp_cx - sh_half, g0],
            [zp_cx - sh_half, zp_front + step], [zp_cx - cl_half, zp_front + step]])
 
-    for cz in (block_mid - v["CLAMP_CENTRES"] / 2, block_mid + v["CLAMP_CENTRES"] / 2):
+    for cz in (clamp_lo_c, clamp_hi_c):
         prism("Spindle clamp", "z", 0x5E6B75, clamp_profile,
               cz - v["CLAMP_AXIAL"] / 2, cz + v["CLAMP_AXIAL"] / 2, plane="xy",
               d="bolts to the Z plate face, " + str(v["CLAMP_MID_OUT"]) +

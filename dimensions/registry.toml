@@ -3204,6 +3204,18 @@ expr = "TT_BED_T + (MDF_LAYERS * MDF_LAYER_T)"
 note = "66 - a FRESH work surface above the box's top skin: 16 of aluminium and two 25 sheets. OPEN: machine/spoilboard.md's Z envelope is worked on 67.5, so every figure in it measured from the surface is 1.5 too high - flagged in that file rather than redone row by row. It is the right direction for the sweep clearances and the wrong one for reach, and the reach has 20.8 mm to give: the tool tip floor is 45.2. NOTE: IT ONLY EVER GOES DOWN - the top sheet is sacrificial and the machine skims it."
 
 [[dim]]
+sym = "VAC_TABLE_W"
+value = 609.6
+provenance = "part"
+note = "24 in square - the vacuum table on top of the stack, his. It is the work surface when fitted; the measured as-built stack height is in machine/spoilboard.md."
+
+[[dim]]
+sym = "VAC_TABLE_T"
+value = 19
+provenance = "part"
+note = "3/4 in - the vacuum table's thickness. The model draws it centred on the MDF footprint; where it actually sits on the bed is a setup choice, not a dimension."
+
+[[dim]]
 sym = "SPOIL_BACK_SHY"
 value = 200
 provenance = "part"

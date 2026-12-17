@@ -74,7 +74,8 @@ above carries, and the measurement is the figure to use, for the same reason.
 
 FLAG: **This table supersedes the two-sheet ultra lite plan it carried before** (tee tracks at 16
 plus 2 x 25 MDF, surface at 66). `MDF_LAYER_T`, `MDF_LAYERS` and `SPOIL_SURFACE` in the registry
-still describe that older stack and the 3D model still draws it - the model has no vacuum table.
+still describe that older stack's layers; the 3D model draws those layers with the **vacuum table
+(VAC_TABLE_W x VAC_TABLE_T) on top**, centred on the MDF as a stand-in for wherever it sits.
 
 🔴 **THE Z ENVELOPE BELOW IS WORKED ON A 67.5 SURFACE AND THE 180 Z PLATE - both superseded.** The
 measured anchors now are: on the installed 180 plate the **collet nut face sat 50 above the 87
