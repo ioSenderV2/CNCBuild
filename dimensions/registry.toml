@@ -871,9 +871,9 @@ provenance = "vendor"
 
 [[dim]]
 sym = "CLAMP_CENTRES"
-value = 116
+value = 86
 provenance = "pinned"
-note = "Set by bringing the clamp centres in so the M5 counterbores clear the M8 column"
+note = "86 - CHOSEN, his, on the stretched plate: the BOTTOM clamp sits 30 higher than the pair's original 116 centres, so 40 mm of spindle body stands clear below it for the dust shoe's clamp where 10 did. The spread is the tilt resistance - two spaced clamps are the whole argument against the Mega V's single one - and the cost of the 30 is about a third more load on each clamp for the same cutting moment, accepted. The M5-counterbore-against-M8-column clearance that originally pulled the centres in still clears: the bottom clamp's 74.5 tap row beside block row 64 is 13.2 centre to centre, and the plate's governing minimum stays the 11.67 at the top clamp, which does not move."
 
 [[dim]]
 sym = "BLOCK_BOLT_REACH"

@@ -18,15 +18,17 @@
 | Collet | **ER20**, supplied with Ø6 mm, range Ø1-12 mm |
 | Cooling | two **Ø8 mm** water fittings, exiting **radially at the rear** |
 | Pump | **80 W, Hmax 3.5 m, Qmax 3500 L/h** - his, 2026-11-05. Supplied with the kit. NOTE: **those two are the ends of the curve, not an operating point** - Qmax is at zero head and Hmax at zero flow, and the loop sits somewhere between them. OPEN: **what it actually delivers through Ø8 mm fittings and the run up the gantry** is a jug and a stopwatch at the return line once the loop is made up. The **head** is the half that is comfortable: 3.5 m against a spindle a little over a metre above a floor reservoir |
-| Clamps | **two 80 mm aluminium clamps**, one at each end of the spindle |
+| Clamps | **two 80 mm aluminium clamps** at **86 mm centres** - the upper against the rear collar, the lower raised so **40 mm of body stands clear below it for the dust shoe's clamp** |
 | Clamp size | 120 mm × 55 mm × 100 mm |
 | Fixing | **4 × M8 × 90 mm socket head** per clamp, into the Z plate |
 
-**Two clamps at either end is the right arrangement**, and it is what a round body is *for*: tilt
+**Two spaced clamps is the right arrangement**, and it is what a round body is *for*: tilt
 resistance scales with the **spacing** between the clamps, so two spaced clamps beat a single flange,
 and tram is easier because the mount block can be shimmed while rotation in the bore is irrelevant.
 The Mega V's weak mount was **one short 80 mm clamp** - a single clamp, not clamps as a concept.
-Eight M8 holding the spindle is not where this assembly will be soft.
+Eight M8 holding the spindle is not where this assembly will be soft. The 86 centres trade about a
+third more clamp load against the full-spread pair for the 40 of exposed body the dust shoe needs -
+still two spaced clamps, nothing like the single-clamp case.
 
 ## SETTLED: Closed: the body is 213, and the 199 is retired
 
@@ -56,8 +58,9 @@ SETTLED: **Measured off the Mega V 2026-10-03** - the same part - both **from th
 **The 60 is what places the tool.** Everything above it is a stack from the X beam; everything below
 it is stickout.
 
-NOTE: **The clamps were never at risk.** At 116 mm centres with 55 mm axial clamps the pair spans
-171 mm, which fitted inside 199 as well as 213 - which is why the dispute, while it lasted, moved the
+NOTE: **The clamps were never at risk.** At 86 mm centres with 55 mm axial clamps the pair spans
+141 mm, well inside the 187 of barrel below the collar - and even the original full-spread pair
+fitted either reading of the body length, which is why the dispute, while it lasted, moved the
 *vertical* chain and nothing else.
 
 ## The body dimensions, off the vendor drawing

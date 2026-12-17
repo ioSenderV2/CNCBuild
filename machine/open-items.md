@@ -291,8 +291,9 @@ The height was always gated on the **lower bearing block row's bottom edge** - t
 - SETTLED: **How nod is adjusted - answered 2026-09-30.** The question was whether the spacer M5 counterbore
   pattern clears the clamp footprint. **It does not clear it by position alone** - the M8 column at
   50 mm and the M5 column at 41.5 mm are only 8.5 mm apart and overlap at equal height - so the
-  clearance is bought **vertically**, by bringing the clamp centres to **116 mm**. Worst case is
-  **14.1 mm centre-to-centre**, about 5 mm of web. **No tram sub-plate, no added moment arm.** Full
+  clearance is bought **vertically**, by the offset between the clamp tap rows and the counterbore
+  rows — **86 mm centres** on the stretched plate. The governing pair is **11.7 mm centre-to-centre**,
+  about 2.5 mm of web, at the top clamp. **No tram sub-plate, no added moment arm.** Full
   working in the Z plate section.
 - **The mill's model number and whether it has a DRO** (2-axis or 3-axis) - expected ~2026-10-04. If there is no DRO, the drawings want dimensioning differently.
 - SETTLED: ~~**Can Garen's mill traverse ~1212 mm in X?**~~ **Dead - nothing a metre long is going on it.** The question existed because the rear plate's M8 patterns sit at **both ends of a {{REAR_PLATE_L_ORDERED}} plate**; the waterjet cut both, the two steel outboard plates came cut as well, and the three front strips and the X back joiner were machined at home and installed. Ask the travel again only if a metre-long part goes back on the list.

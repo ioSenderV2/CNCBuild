@@ -1344,20 +1344,20 @@ are individually correct and will not bolt together.</div>
   <line x1="216.00" y1="170.00" x2="216.00" y2="0.00" stroke="#111" stroke-width="1.6"/>
   <line x1="216.00" y1="0.00" x2="0.00" y2="0.00" stroke="#111" stroke-width="1.6"/>
   <line x1="0.00" y1="0.00" x2="0.00" y2="170.00" stroke="#111" stroke-width="1.6"/>
-  <rect x="4.50" y="24.00" width="55.00" height="122.00" fill="none" stroke="#555" stroke-width="0.9" stroke-dasharray="4 2.5"/>
-  <text class="lbl" x="6.50" y="22.00" fill="#555">SPINDLE CLAMP</text>
+  <rect x="34.50" y="24.00" width="55.00" height="122.00" fill="none" stroke="#555" stroke-width="0.9" stroke-dasharray="4 2.5"/>
+  <text class="lbl" x="36.50" y="22.00" fill="#555">SPINDLE CLAMP</text>
   <rect x="120.50" y="24.00" width="55.00" height="122.00" fill="none" stroke="#555" stroke-width="0.9" stroke-dasharray="4 2.5"/>
   <text class="lbl" x="122.50" y="22.00" fill="#555">SPINDLE CLAMP</text>
   <rect x="62.50" y="59.00" width="40.00" height="52.00" fill="none" stroke="#b06000" stroke-width="0.9" stroke-dasharray="4 2.5"/>
   <text class="lbl" x="64.50" y="57.00" fill="#b06000">BALL NUT FACE</text>
-  <circle cx="19.50" cy="135.00" r="3.40" fill="none" stroke="#0a7" stroke-width="0.9"/>
-  <text class="ref" x="19.50" y="130.00" fill="#0a7" text-anchor="middle">M1</text>
-  <circle cx="19.50" cy="35.00" r="3.40" fill="none" stroke="#0a7" stroke-width="0.9"/>
-  <text class="ref" x="19.50" y="30.00" fill="#0a7" text-anchor="middle">M5</text>
-  <circle cx="44.50" cy="135.00" r="3.40" fill="none" stroke="#0a7" stroke-width="0.9"/>
-  <text class="ref" x="44.50" y="130.00" fill="#0a7" text-anchor="middle">M2</text>
-  <circle cx="44.50" cy="35.00" r="3.40" fill="none" stroke="#0a7" stroke-width="0.9"/>
-  <text class="ref" x="44.50" y="30.00" fill="#0a7" text-anchor="middle">M6</text>
+  <circle cx="49.50" cy="135.00" r="3.40" fill="none" stroke="#0a7" stroke-width="0.9"/>
+  <text class="ref" x="49.50" y="130.00" fill="#0a7" text-anchor="middle">M1</text>
+  <circle cx="49.50" cy="35.00" r="3.40" fill="none" stroke="#0a7" stroke-width="0.9"/>
+  <text class="ref" x="49.50" y="30.00" fill="#0a7" text-anchor="middle">M5</text>
+  <circle cx="74.50" cy="135.00" r="3.40" fill="none" stroke="#0a7" stroke-width="0.9"/>
+  <text class="ref" x="74.50" y="130.00" fill="#0a7" text-anchor="middle">M2</text>
+  <circle cx="74.50" cy="35.00" r="3.40" fill="none" stroke="#0a7" stroke-width="0.9"/>
+  <text class="ref" x="74.50" y="30.00" fill="#0a7" text-anchor="middle">M6</text>
   <circle cx="135.50" cy="135.00" r="3.40" fill="none" stroke="#0a7" stroke-width="0.9"/>
   <text class="ref" x="135.50" y="130.00" fill="#0a7" text-anchor="middle">M3</text>
   <circle cx="135.50" cy="35.00" r="3.40" fill="none" stroke="#0a7" stroke-width="0.9"/>
@@ -1432,7 +1432,7 @@ also the plate's installed bottom-left.</figcaption>
 
 <table class="sched">
 <tr><th>Ref</th><th>Qty</th><th>X <span style="font-weight:400">along the {{Z_PLATE_L}}</span></th><th>Y <span style="font-weight:400">across the {{Z_PLATE_W}}</span></th><th class="d">&oslash;</th><th>Depth / Op</th></tr>
-<tr><td>M1&ndash;M8</td><td>8</td><td class="n">19.5, 44.5, 135.5, 160.5</td><td class="n">35, 135</td><td class="d">6.8</td><td class="op">Through</td></tr>
+<tr><td>M1&ndash;M8</td><td>8</td><td class="n">49.5, 74.5, 135.5, 160.5</td><td class="n">35, 135</td><td class="d">6.8</td><td class="op">Through</td></tr>
 <tr><td>C1&ndash;C16</td><td>16</td><td class="n"><b>{{Z_M5_X_1}}, {{Z_M5_X_2}}, {{Z_M5_X_3}}, {{Z_M5_X_4}}</b></td><td class="n"><b>{{Z_M5_Y_1}}, {{Z_M5_Y_2}}, {{Z_M5_Y_3}}, {{Z_M5_Y_4}}</b></td><td class="d">{{Z_HOLE_D}}</td><td class="op"><b>JET CUTS {{Z_HOLE_D}} &#183; open out with a 1/4&nbsp;in bit here wherever the c&rsquo;bore&rsquo;s 6.2 pilot will not drop &#183; C&rsquo;BORE &oslash;{{Z_CBORE_D}} to a {{Z_CBORE_WEB}} mm WEB</b><br>M5 &times; 25</td></tr>
 <tr><td>N1&ndash;N4</td><td>4</td><td class="n"><b>{{Z_NUT_X_1}}, {{Z_NUT_X_2}}</b></td><td class="n">65, 105</td><td class="d">{{Z_HOLE_D}}</td><td class="op"><b>JET CUTS {{Z_HOLE_D}} &#183; open out with a 1/4&nbsp;in bit here wherever the c&rsquo;bore&rsquo;s 6.2 pilot will not drop &#183; C&rsquo;BORE &oslash;{{Z_CBORE_D}} to a 6 mm WEB</b><br>M5 &times; 16 &middot; between the two clamps</td></tr>
 <tr><td>A1, A2</td><td>2</td><td class="n">126</td><td class="n">28, 142</td><td class="d">6</td><td class="op">Through</td></tr>
