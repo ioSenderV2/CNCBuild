@@ -74,9 +74,14 @@ user 2026-09-30:
 | ~~Nose flange to the rear end - the Ø80 body~~ | ~~199 mm~~ → **213** |
 | Overall, collet nut face to rear | **276 mm** |
 
-NOTE: **The full barrel is Ø80 and clampable** (213, not the 199 this line used to say). The black bands at each end are finish, not steps - the
-Ø80 dimension line on the drawing is drawn across the rear band. Only the two Ø8 water fittings near
-the rear obstruct anything, and they sit above where the upper clamp goes.
+🔴 **THE TOP 26 mm OF THE BARREL IS A STEP, NOT FINISH - measured on the installed spindle
+2026-12-16.** The rear 26 mm is a different material about 1 mm larger in diameter and **will not
+enter the clamp bore**, so the spindle bottoms in the clamp pair with that collar sitting on the
+upper clamp - it cannot slide lower. This line used to read "the full barrel is Ø80 and clampable,
+the black bands at each end are finish, not steps", off the vendor drawing; the part says otherwise,
+and it is why the collet sat 50 mm above the work at full down and the Z plate is being stretched -
+see the registry's Z_SPINDLE_DROP. The clampable length is the 187 below the collar, which still
+holds the 171 mm pair span. The two Ø8 water fittings sit above the upper clamp as before.
 
 OPEN: **The 52 and 25 are read off a listing drawing, not measured.** The body length is the one that carries the
 design and it has margin to spare (see the Z plate below), so this does not need confirming before the

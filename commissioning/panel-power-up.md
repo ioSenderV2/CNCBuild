@@ -176,8 +176,13 @@ Queried read-only on COM3 (network not up yet; [IP:] empty, $302 still the defau
   row (SW1-4 OFF/ON/ON/OFF) on X, Y1, Y2 - the HBT manual's row map is right - and the
   drives read their switches at power-up, so a paddle power-cycle latches a change.
   **Re-tested by tape after the fix: X 100.0 commanded = 100 measured, Y 100.0 = 100
-  measured.** $100-$102 stay 400. Z's drive gets the same row check and tape test when
-  the axis goes in.
+  measured.** $100-$102 stay 400. **Z PASSED THE SAME WAY, 2026-12-16**: the axis went in
+  moving ~42 per commanded 100 as found - the same wrong factory row - and the HBT5776C's
+  DIP row set to the 2000 row fixed it, **Z 100.0 commanded = 100 measured**, $102 still 400.
+- **Z's hard bottom is the ball nut on BF12's face, at about -230 from a top-of-travel
+  zero** - measured 2026-12-16, against the rails' computed 233.5. At that bottom **about
+  10 mm of rail shows below the lower bearing block**, so the screw and the rails run out
+  nearly together, nut first.
 - ⚠ **DIP WORK FLIPS DIRECTIONS TOO - a near-crash, 2026-11-30, stopped by the paddle.**
   After the switch work, a Y homing seek ran with the Y motors' physical direction
   reversed: the gantry drove toward the FRONT while the counter climbed toward the back
