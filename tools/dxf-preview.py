@@ -71,42 +71,48 @@ GROUPS = [
         "files": ["4-front-fins.dxf", "5-x-end-plate-left.dxf",
                   "6-x-end-plate-right.dxf", "7-doublers.dxf"],
     },
-    # THE TWO PLATES THE SHOP SUPPLIES THE METAL FOR - his, and it is why they
-    # are their own request rather than two more drawings in quote 2. Every
-    # other 6061 part is a piece he hands over, so there the outline registers
-    # the holes and is not cut; on these the outline IS a cut. One envelope
-    # cannot say both without the shop having to work out which line is which.
+    # THE PLATE THE SHOP SUPPLIES THE METAL FOR - his, and it is why it is its
+    # own request rather than one more drawing in quote 2. Every other 6061
+    # part is a piece he hands over, so there the outline registers the holes
+    # and is not cut; on this one the outline IS a cut. One envelope cannot
+    # say both without the shop having to work out which line is which.
+    # The X carriage plate shared this request until it was delivered - see
+    # DELIVERED below.
     {
-        "out": "quote-3-carriage-and-z.html",
-        "title": "Waterjet quote - X carriage and Z plates, material supplied by the shop",
-        "lead": "Two drawings, both <b>1/2in 6061</b>: the <b>X carriage "
-                "plate</b> and the <b>Z plate</b>. 🔴 <b>Please supply the "
-                "material for these two</b> - unlike our other requests, "
-                "nothing is being handed over, so <b>the outline on each "
-                "drawing is a CUT line</b>: profile and holes both. "
-                "<b>Neither part has been made before</b>, so there is no "
-                "existing piece to match. "
-                "🔴 <b>EVERY HOLE IS DRAWN AT THE SIZE WE WANT YOU TO CUT, "
-                "which is not always its finished size.</b> You told us you "
-                "cannot hold better than about an eighth of an inch on "
-                "anything under 6.8, so the drawings are laid out around that "
-                "rather than against it, and <b>please cut exactly what is "
-                "drawn</b>: "
-                "<b>&oslash;2 is a pilot</b> - we open those out and tap them "
-                "here, so a small hole's size does not matter to us at all, "
-                "only its position; "
-                "<b>&oslash;6 we want at 6</b> - our counterbore's pilot fits "
-                "the &oslash;6 holes you cut on the last plate, so please do "
-                "not open these out; "
-                "<b>&oslash;6.8 and &oslash;35 are finished sizes</b> - the "
-                "6.8 is an M8 tap drill and your 6.8 and 9 both came back "
-                "accurate on the last job, which is why those are the ones we "
-                "are asking you to hold. "
-                "Origin is the lower-left corner on both, which is also each "
-                "plate's installed bottom-left.",
-        "files": ["8-x-carriage-plate.dxf", "9-z-plate.dxf"],
+        "out": "quote-3-z-plate.html",
+        "title": "Waterjet quote - Z plate, material supplied by the shop",
+        "lead": "One drawing, <b>1/2in 6061</b>: the <b>Z plate</b>. 🔴 "
+                "<b>Please supply the material</b> - unlike our other "
+                "requests, nothing is being handed over, so <b>the outline is "
+                "a CUT line</b>: profile and holes both. "
+                "🔴 <b>THIS REPLACES THE Z PLATE YOU CUT ON OUR LAST ORDER - "
+                "it is LONGER now. Please cut from THIS file only, and check "
+                "the outline reads 216 &times; 170 before cutting</b>: on our "
+                "last order a different plate was cut from an older file of "
+                "the same name against its own work order. "
+                "<b>Please cut every hole exactly at the size drawn</b>: "
+                "<b>&oslash;6.35 is a 1/4in drill size</b> - we counterbore "
+                "and tap here, and a snug one gets opened out here too, so "
+                "their position matters far more than their size; "
+                "<b>&oslash;6.8 is a finished size</b> - it is an M8 tap "
+                "drill, and your 6.8 came back accurate on the last job, "
+                "which is why it is the one we are asking you to hold; "
+                "the two <b>&oslash;6</b> are plain through holes. "
+                "Origin is the lower-left corner, which is also the plate's "
+                "installed bottom-left.",
+        "files": ["9-z-plate.dxf"],
     },
 ]
+
+# CUT AND DELIVERED - drawings that stay in the folder because a sheet figure
+# draws from them, but go out in NO request. An entry here is the only way a
+# DXF may be in no group, and it carries the reason, so a new drawing still
+# cannot drop out of every request silently.
+DELIVERED = {
+    "8-x-carriage-plate.dxf": "cut and delivered 2026-11-28, being finished "
+                              "at home per Sheet 3a - the DXF stays because "
+                              "Sheet 3a's figure draws from it",
+}
 
 PAGE_W, PAGE_H = 272.0, 180.0        # mm of usable letter landscape
 SCALES = [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10]
@@ -564,10 +570,10 @@ def main() -> int:
         print("no DXFs; run tools/make-dxf.py first", file=sys.stderr)
         return 1
 
-    # EVERY DRAWING IN EXACTLY ONE REQUEST. A new DXF that nobody added to a
-    # group would otherwise be quoted by nobody, and the only symptom would be
-    # a part that never arrives.
-    grouped = [f for g in GROUPS for f in g["files"]]
+    # EVERY DRAWING IN EXACTLY ONE REQUEST - or named in DELIVERED with its
+    # reason. A new DXF that nobody added to a group would otherwise be quoted
+    # by nobody, and the only symptom would be a part that never arrives.
+    grouped = [f for g in GROUPS for f in g["files"]] + list(DELIVERED)
     have = {f.name for f in files}
     missing = sorted(have - set(grouped))
     unknown = sorted(set(grouped) - have)
@@ -575,7 +581,8 @@ def main() -> int:
     if missing or unknown or twice:
         print("GROUPS does not match the folder:", file=sys.stderr)
         for f in missing:
-            print(f"    {f} is in no group - add it to GROUPS", file=sys.stderr)
+            print(f"    {f} is in no group - add it to GROUPS, or to "
+                  "DELIVERED with the reason", file=sys.stderr)
         for f in unknown:
             print(f"    {f} is grouped but not written", file=sys.stderr)
         for f in twice:
